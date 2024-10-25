@@ -1,15 +1,20 @@
 pipeline {
     environment {
         CREDENTIALS_ID = '1742eef9-15dd-44ef-bfc5-1d885edeca09'
-        GIT_REPO = 'http://gitlab.szyunjizn.info:9093/face/yunji-translator-master.git'
-        GIT_BRANCH = 'feat/upgrade'       // 分支名
+        GIT_REPO = 'http://gitlab.szyunjizn.info:9093/face/yj-aispeak-scanpen.git'
     }
     agent none
+    parameters {
+        gitParameter (name: 'branch', defaultValue: 'feat/upgrade', branchFilter: 'origin/(.*)', type: 'PT_BRANCH_TAG',
+                     selectedValue: 'DEFAULT', listSize: '1', quickFilterEnabled: 'true', description: '选择构建分支/TAG')
+
+        choice (name: 'module', choices: ['ai-smart-app-api'], description: '选择构建模块')
+    }
     stages {
         stage('Checkout and Build') {
             agent { label 'master' }
             steps {
-                git branch: GIT_BRANCH, credentialsId: CREDENTIALS_ID, url: GIT_REPO
+                git branch: "${branch}", credentialsId: CREDENTIALS_ID, url: GIT_REPO
                 sh '''
                     mvn -pl $module -am clean install deploy:deploy-file -DskipTests \
 						-Dfile=$module/target/$module.jar \
@@ -20,13 +25,13 @@ pipeline {
             }
         }
         stage('Execute Remote Commands') {
-            agent { label 'newtransx-neimeng-135' }
+            agent { label "$deployNode" }
             steps {
                 sh '''
                     # 此变量必须，不然sh命令执行完后会kill掉进程
                     JENKINS_NODE_COOKIE=dontKillMe
 
-                    deploy-translator.sh $module
+                    deploy-aispeak.sh
                 '''
             }
         }

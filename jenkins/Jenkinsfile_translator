@@ -1,0 +1,45 @@
+pipeline {
+    environment {
+        CREDENTIALS_ID = '1742eef9-15dd-44ef-bfc5-1d885edeca09'
+        GIT_REPO = 'http://gitlab.szyunjizn.info:9093/face/yunji-translator-master.git'
+    }
+    agent none
+    parameters {
+        gitParameter (name: 'branch', defaultValue: 'feat/upgrade', branchFilter: 'origin/(.*)', type: 'PT_BRANCH_TAG',
+                     selectedValue: 'DEFAULT', listSize: '1', quickFilterEnabled: 'true', description: '选择构建分支/TAG')
+
+        choice (name: 'module', choices: [
+                'translator-admin',
+                'translator-api',
+                'translator-auth',
+                'translator-gateway',
+                'translator-ws-gateway',
+            ], description: '选择构建模块')
+    }
+    stages {
+        stage('Checkout and Build') {
+            agent { label 'master' }
+            steps {
+                git branch: "${branch}", credentialsId: CREDENTIALS_ID, url: GIT_REPO
+                sh '''
+                    mvn -pl $module -am clean install deploy:deploy-file -DskipTests \
+						-Dfile=$module/target/$module.jar \
+						-DpomFile=$module/pom.xml \
+						-DrepositoryId=repo \
+						-Durl=https://packages.aliyun.com/66cd401f737cccb979d4af72/maven/repo
+                '''
+            }
+        }
+        stage('Execute Remote Commands') {
+            agent { label "$deployNode" }
+            steps {
+                sh '''
+                    # 此变量必须，不然sh命令执行完后会kill掉进程
+                    JENKINS_NODE_COOKIE=dontKillMe
+
+                    deploy-translator.sh $module
+                '''
+            }
+        }
+    }
+}
