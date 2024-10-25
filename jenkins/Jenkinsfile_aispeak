@@ -5,8 +5,11 @@ pipeline {
     }
     agent none
     parameters {
-        gitParameter (name: 'branch', defaultValue: 'feat/upgrade', branchFilter: 'origin/(.*)', type: 'PT_BRANCH_TAG',
-                     selectedValue: 'DEFAULT', listSize: '1', quickFilterEnabled: 'true', description: '选择构建分支/TAG')
+        gitParameter (
+            name: 'branch', defaultValue: 'master', branchFilter: 'origin/(.*)',
+            type: 'PT_BRANCH_TAG', sortMode: 'ASCENDING_SMART', selectedValue: 'DEFAULT',
+            listSize: '1', quickFilterEnabled: 'true', description: '选择构建分支/TAG'
+        )
 
         choice (name: 'module', choices: ['ai-smart-app-api'], description: '选择构建模块')
     }

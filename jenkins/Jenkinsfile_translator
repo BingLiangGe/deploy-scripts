@@ -5,16 +5,21 @@ pipeline {
     }
     agent none
     parameters {
-        gitParameter (name: 'branch', defaultValue: 'feat/upgrade', branchFilter: 'origin/(.*)', type: 'PT_BRANCH_TAG',
-                     selectedValue: 'DEFAULT', listSize: '1', quickFilterEnabled: 'true', description: '选择构建分支/TAG')
+        gitParameter (
+                name: 'branch', defaultValue: 'master', branchFilter: 'origin/(.*)',
+                type: 'PT_BRANCH_TAG', sortMode: 'ASCENDING_SMART', selectedValue: 'DEFAULT',
+                listSize: '1', quickFilterEnabled: 'true', description: '选择构建分支/TAG'
+        )
 
-        choice (name: 'module', choices: [
+        choice (
+            name: 'module', choices: [
                 'translator-admin',
                 'translator-api',
                 'translator-auth',
                 'translator-gateway',
                 'translator-ws-gateway',
-            ], description: '选择构建模块')
+            ], description: '选择构建模块'
+        )
     }
     stages {
         stage('Checkout and Build') {

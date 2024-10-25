@@ -12,8 +12,6 @@ fi
 APP_NAME=$(basename -- $JAR_NAME .jar)
 JAVA_OPTS="$JAVA_OPTS -XX:+HeapDumpOnOutOfMemoryError -XX:HeapDumpPath=$BASE_URL/logs -XX:+UseConcMarkSweepGC"
 
-echo "JAVA_OPTS: $JAVA_OPTS"
-
 #使用说明，用来提示输入参数
 usage() {
     echo "Usage: sh 脚本名.sh [start|stop|restart|status] app.jar"
@@ -37,6 +35,7 @@ start(){
   if [ $? -eq "0" ]; then
     echo "${APP_NAME} is already running. pid=${pid} ."
   else
+    echo "JAVA_OPTS: $JAVA_OPTS"
     nohup java $JAVA_OPTS -jar $APP_NAME.jar > /dev/null 2>&1 &
     sleep 1
     echo "${APP_NAME} start success"
