@@ -5,7 +5,7 @@ source $HOME/scripts/app_profile.sh
 BASE_URL=$PWD
 JAR_NAME=$2
 APP_NAME=$(basename -- $JAR_NAME .jar)
-JAVA_OPTS="$JAVA_OPTS -XX:+HeapDumpOnOutOfMemoryError -XX:HeapDumpPath=$BASE_URL/$APP_NAME/logs -XX:+UseConcMarkSweepGC"
+JAVA_OPTS="$JAVA_OPTS -XX:+HeapDumpOnOutOfMemoryError -XX:HeapDumpPath=$BASE_URL/logs -XX:+UseConcMarkSweepGC"
 
 #使用说明，用来提示输入参数
 usage() {
