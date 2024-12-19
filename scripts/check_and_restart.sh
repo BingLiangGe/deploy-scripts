@@ -1,20 +1,26 @@
 #!/bin/bash
+source /etc/profile
+[ -e $HOME/.bashrc ] && source $HOME/.bashrc
+[ -e $HOME/.bash_profile ] && source $HOME/.bash_profile
+
+BASE_DIR=$HOME/app
 
 declare -A services=(
-  ["/data/app/translator/admin/translator-admin.jar"]="30331"
-  ["/data/app/translator/api/translator-api.jar"]="30332"
-  ["/data/app/translator/auth/translator-auth.jar"]="30333"
-  ["/data/app/translator/gateway/translator-gateway.jar"]="30330"
-  ["/data/app/translator/ws-gateway/translator-ws-gateway.jar"]="30335"
-  ["/data/app/aispeak/ai-smart-app-api.jar"]="7001"
-  ["/data/app/trans/config/acheng-config.jar"]="8888"
-  ["/data/app/trans/eureka/acheng-eureka.jar"]="8761"
-  ["/data/app/trans/admin/acheng-admin.jar"]="4500"
-  ["/data/app/trans/device-biz/device-biz.jar"]="5888"
-  ["/data/app/trans/region-biz/region-biz.jar"]="5999"
-  ["/data/app/trans/system-biz/system-biz.jar"]="4000"
-  ["/data/app/trans/trans-biz/trans-biz.jar"]="5666"
-  ["/data/app/trans/user-biz/user-biz.jar"]="5000"
+  ["$BASE_DIR/translator/admin/translator-admin.jar"]="30331"
+  ["$BASE_DIR/translator/api/translator-api.jar"]="30332"
+  ["$BASE_DIR/translator/auth/translator-auth.jar"]="30333"
+  ["$BASE_DIR/translator/gateway/translator-gateway.jar"]="30330"
+  ["$BASE_DIR/translator/ws-gateway/translator-ws-gateway.jar"]="30335"
+  ["$BASE_DIR/translator/ws-gateway-cluster1/translator-ws-gateway-cluster1.jar"]="30337"
+  ["$BASE_DIR/aispeak/ai-smart-app-api.jar"]="7001"
+  ["$BASE_DIR/trans/config/acheng-config.jar"]="8888"
+  ["$BASE_DIR/trans/eureka/acheng-eureka.jar"]="8761"
+  ["$BASE_DIR/trans/admin/acheng-admin.jar"]="4500"
+  ["$BASE_DIR/trans/device-biz/device-biz.jar"]="5888"
+  ["$BASE_DIR/trans/region-biz/region-biz.jar"]="5999"
+  ["$BASE_DIR/trans/system-biz/system-biz.jar"]="4000"
+  ["$BASE_DIR/trans/trans-biz/trans-biz.jar"]="5666"
+  ["$BASE_DIR/trans/user-biz/user-biz.jar"]="5000"
 )
 
 # max wait seconds
@@ -41,7 +47,7 @@ for jar_path in "${!services[@]}"; do
     pid=$(ps -ef|grep "$jar_name"|grep -v grep|awk '{print $2}')
     if [ -z "$pid" ]; then
       echo "$(date +"%Y-%m-%d %H:%M:%S") [$jar_name] is not available, restart now."
-      cd "$(dirname "$jar_path")" && ./start.sh start
+      cd "$(dirname "$jar_path")" && start.sh start $jar_name
       # wait service alive
       port=${services[$jar_path]}
       if [ "$port" != "" ]; then

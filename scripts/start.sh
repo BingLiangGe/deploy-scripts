@@ -1,16 +1,17 @@
 #!/bin/bash
+unset JAVA_OPTS
 source $HOME/scripts/app_profile.sh
 [ -e app_profile.sh ] && source $PWD/app_profile.sh
 
 BASE_URL=$PWD
 JAR_NAME=$2
 
-if [ ! -f $JAR_NAME ]; then
+if [ ! -f "$JAR_NAME" ]; then
    echo "请提供一个jar文件进行操作"
    exit 1
 fi
 APP_NAME=$(basename -- $JAR_NAME .jar)
-JAVA_OPTS="$JAVA_OPTS -XX:+HeapDumpOnOutOfMemoryError -XX:HeapDumpPath=$BASE_URL/logs -XX:+UseConcMarkSweepGC"
+JAVA_OPTS="$JAVA_OPTS -XX:+HeapDumpOnOutOfMemoryError -XX:HeapDumpPath=$BASE_URL/logs -XX:+PrintGCDetails -Xloggc:$BASE_URL/logs/gc.log"
 
 #使用说明，用来提示输入参数
 usage() {

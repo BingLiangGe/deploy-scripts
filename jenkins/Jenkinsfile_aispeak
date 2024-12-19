@@ -1,5 +1,6 @@
 pipeline {
     environment {
+        TEST_NODE = 'test-hongkong-81'
         CREDENTIALS_ID = '1742eef9-15dd-44ef-bfc5-1d885edeca09'
         GIT_REPO = 'http://gitlab.szyunjizn.info:9093/face/yj-aispeak-scanpen.git'
     }
@@ -10,32 +11,65 @@ pipeline {
             type: 'PT_BRANCH_TAG', sortMode: 'ASCENDING_SMART', selectedValue: 'DEFAULT',
             listSize: '1', quickFilterEnabled: 'true', description: '选择构建分支/TAG'
         )
-
         choice (name: 'module', choices: ['ai-smart-app-api'], description: '选择构建模块')
+        choice (name: 'deployNode', choices: [
+            'test-hongkong-81', 'prod-hongkong-106', 'newtransx-azure'
+        ], description: '选择部署环境')
     }
     stages {
         stage('Checkout and Build') {
             agent { label 'master' }
             steps {
                 git branch: "${branch}", credentialsId: CREDENTIALS_ID, url: GIT_REPO
-                sh '''
-                    mvn -pl $module -am clean install deploy:deploy-file -DskipTests \
-						-Dfile=$module/target/$module.jar \
-						-DpomFile=$module/pom.xml \
-						-DrepositoryId=repo \
-						-Durl=https://packages.aliyun.com/66cd401f737cccb979d4af72/maven/repo
-                '''
+                script {
+                    if ("$deployNode" == "$TEST_NODE") {
+                        sh '''
+                            mvn -pl $module -am clean install -DskipTests
+                        '''
+                        sshPublisher(
+                            publishers: [
+                                sshPublisherDesc(
+                                    configName: 'kt香港-199.81',
+                                    verbose: true,
+                                    transfers: [
+                                        sshTransfer(
+                                            sourceFiles: "${module}/target/${module}.jar",
+                                            removePrefix: "${module}/target",
+                                            remoteDirectory: 'aispeak',
+                                            execCommand: '''
+                                                source ~/.bash_profile
+                                                deploy-aispeak.sh
+                                            '''
+                                        )
+                                    ]
+                                )
+                            ]
+                        )
+                    } else {
+                        sh '''
+                            mvn -pl $module -am clean install deploy:deploy-file -DskipTests \
+                                -Dfile=$module/target/$module.jar \
+                                -DpomFile=$module/pom.xml \
+                                -DrepositoryId=repo \
+                                -Durl=https://packages.aliyun.com/66cd401f737cccb979d4af72/maven/repo
+                        '''
+                    }
+                }
             }
         }
         stage('Execute Remote Commands') {
-            agent { label "$deployNode" }
+            when {
+                expression { return "$deployNode" != "$TEST_NODE" }
+            }
             steps {
-                sh '''
-                    # 此变量必须，不然sh命令执行完后会kill掉进程
-                    JENKINS_NODE_COOKIE=dontKillMe
+                node("$deployNode") {
+                    sh '''
+                        # 此变量必须，不然sh命令执行完后会kill掉进程
+                        JENKINS_NODE_COOKIE=dontKillMe
 
-                    deploy-aispeak.sh
-                '''
+                        deploy-aispeak.sh
+                    '''
+                }
             }
         }
     }

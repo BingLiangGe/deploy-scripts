@@ -1,0 +1,13 @@
+volumes:
+  redis_data:
+    external: true
+services:
+  redis:
+    container_name: redis
+    image: redis:6-alpine
+    ports:
+      - "127.0.0.1:6379:6379"
+    volumes:
+      - ./redis.conf:/data/redis.conf
+      - redis_data:/data
+    command: redis-server /data/redis.conf --requirepass 7YISApj3Hxxp
