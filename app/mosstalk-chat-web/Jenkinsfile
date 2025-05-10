@@ -23,21 +23,10 @@ pipeline {
     }
     stages {
         stage('Checkout Repos') {
-            agent { label 'master' }
             steps {
                 dir("$APP_NAME") {
                     git branch: params.branch, credentialsId: CREDENTIALS_ID, url: GIT_REPO
                 }
-//                 checkout([
-//                     $class: 'GitSCM',
-//                     branches: [[name: params.branch]],
-//                     extensions: [
-//                         [$class: 'RelativeTargetDirectory', relativeTargetDir: "$APP_NAME"]
-//                     ],
-//                     userRemoteConfigs: [
-//                         [url: GIT_REPO, credentialsId: CREDENTIALS_ID]
-//                     ]
-//                 ])
                 stash name: 'deployScripts', includes: "environment/$deployNode/$APP_NAME/*.sh" // 暂存脚本
             }
         }
