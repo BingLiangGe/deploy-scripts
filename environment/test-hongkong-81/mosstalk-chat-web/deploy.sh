@@ -1,4 +1,5 @@
 #!/bin/bash
+set -e
 
 APP_NAME=mosstalk-chat-web
 IMAGE_NAME=registry.cn-shenzhen.aliyuncs.com/yj_space/$APP_NAME
