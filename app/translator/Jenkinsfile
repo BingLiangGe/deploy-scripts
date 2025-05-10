@@ -8,7 +8,8 @@ pipeline {
         gitParameter (
                 name: 'branch', defaultValue: 'develop', branchFilter: 'origin/(.*)',
                 type: 'PT_BRANCH_TAG', sortMode: 'ASCENDING_SMART', selectedValue: 'DEFAULT',
-                listSize: '1', quickFilterEnabled: 'true', description: '选择构建分支/TAG'
+                listSize: '1', quickFilterEnabled: 'true', description: '选择构建分支/TAG',
+                useRepository: 'yunji-translator-master'
         )
         choice (
             name: 'module', choices: [
@@ -33,7 +34,7 @@ pipeline {
     stages {
         stage('Checkout & Package') {
             steps {
-                git branch: "${branch}", credentialsId: CREDENTIALS_ID, url: GIT_REPO,  useRepository: 'yunji-translator-master'
+                git branch: "${branch}", credentialsId: CREDENTIALS_ID, url: GIT_REPO
                 sh """
                     mvn -pl $module -am clean install -DskipTests
                 """
