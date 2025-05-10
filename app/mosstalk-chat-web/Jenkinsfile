@@ -27,6 +27,7 @@ pipeline {
         stage('Checkout Repos') {
             steps {
                 git branch: params.branch, credentialsId: CREDENTIALS_ID, url: GIT_REPO
+                stash name: 'sourceCode', includes: '**' // 暂存源码
             }
         }
         stage('Npm Package') {
@@ -36,6 +37,7 @@ pipeline {
                 }
             }
             steps {
+                unstash 'sourceCode' // 提取源码
                 sh '''
                     export NODE_OPTIONS="--max-old-space-size=4096"
                     npm install --registry=https://registry.npmmirror.com
