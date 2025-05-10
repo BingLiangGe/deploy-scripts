@@ -5,7 +5,7 @@ pipeline {
         APP_NAME = 'mosstalk-chat-web'
         GIT_REPO = 'http://gitlab.szyunjizn.info:9093/web/mosstalk-chat-web.git'
     }
-    agent none
+    agent { label 'master' }
     parameters {
         gitParameter (
                 name: 'branch', defaultValue: 'master', branchFilter: 'origin/(.*)',
@@ -24,12 +24,11 @@ pipeline {
     }
     stages {
         stage('Checkout Repos') {
-            agent { label 'master' }
             steps {
                 git branch: params.branch, credentialsId: CREDENTIALS_ID, url: GIT_REPO
                 dir("$DEPLOY_SCRIPTS_DIR") {
                     git branch: "master", credentialsId: CREDENTIALS_ID, url: "$DEPLOY_SCRIPTS_REPO"
-                    stash name: 'deployScripts', includes: "environment/$deployNode/$APP_NAME/*.sh" // 暂存脚本
+                    stash name: 'deployScripts', includes: "environment/$deployNode/$APP_NAME/*.sh" // 暂存部署脚本
                 }
             }
         }
@@ -49,7 +48,6 @@ pipeline {
             }
         }
         stage('Docker Build & Push') {
-            agent { label 'master' }
             steps {
                 script {
                    def imageName = "${DOCKER_REGISTRY_PATH}/$APP_NAME"
