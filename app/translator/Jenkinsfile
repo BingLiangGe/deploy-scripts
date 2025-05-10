@@ -45,7 +45,6 @@ pipeline {
             steps {
                 dir("$DEPLOY_SCRIPTS_DIR") {
                     git branch: "master", credentialsId: CREDENTIALS_ID, url: "$DEPLOY_SCRIPTS_REPO"
-                    stash name: 'deployScripts', includes: "environment/$deployNode/$APP_NAME/**" // 暂存脚本
                 }
 
                 script {
@@ -67,7 +66,10 @@ pipeline {
         stage('Execute Remote Commands') {
             agent { label "${deployNode}" }
             steps {
-                unstash 'deployScripts' // 提取脚本
+                dir("$DEPLOY_SCRIPTS_DIR") {
+                    git branch: "master", credentialsId: CREDENTIALS_ID, url: "$DEPLOY_SCRIPTS_REPO"
+                }
+
                 sh """
                     # 此变量必须，不然sh命令执行完后会kill掉进程
                     JENKINS_NODE_COOKIE=dontKillMe
