@@ -2,6 +2,7 @@ pipeline {
     environment {
         CREDENTIALS_ID = "${GIT_CREDENTIALS_ID}"
         DEPLOY_SCRIPTS_DIR = "deploy-scripts"
+        APP_NAME = 'translator'
         GIT_REPO = 'http://gitlab.szyunjizn.info:9093/face/yunji-translator-master.git'
     }
     parameters {
@@ -54,7 +55,7 @@ pipeline {
                     docker.withRegistry("https://$DOCKER_REGISTRY", "docker-aliyun") {
                         def image = docker.build(
                             "${imageName}-${imageTag}",
-                            "--build-arg JAR_NAME=${module}.jar -f $DEPLOY_SCRIPTS_DIR/app/translator/Dockerfile ${module}/target"
+                            "--build-arg JAR_NAME=${module}.jar -f $DEPLOY_SCRIPTS_DIR/app/$APP_NAME/Dockerfile ${module}/target"
                         )
                         image.push()
                         image.push("${env.shortModuleName}")
@@ -72,7 +73,7 @@ pipeline {
                     JENKINS_NODE_COOKIE=dontKillMe
 
                     rm -rf ~/app/translator/* && cd ~/app/translator
-                    cp -r /var/jenkins/workspace/translator/* ~/app/translator
+                    cp -r "/var/jenkins/workspace/$APP_NAME/*" ~/app/translator
                     docker-compose up --pull always -d "${env.shortModuleName}"
                     docker image prune -f
                 """
