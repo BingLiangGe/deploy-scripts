@@ -47,15 +47,11 @@ pipeline {
         }
         stage('Docker Build & Push') {
             steps {
-                dir("$DEPLOY_SCRIPTS_DIR") {
-                    git branch: "master", credentialsId: CREDENTIALS_ID, url: "$DEPLOY_SCRIPTS_REPO"
-                }
-
                 script {
                    def imageName = "${DOCKER_REGISTRY_PATH}/$APP_NAME"
                    def imageTag = sh(script: "git rev-parse --short HEAD", returnStdout: true).trim()
                    docker.withRegistry("https://${DOCKER_REGISTRY}", 'docker-aliyun') {
-                       def image = docker.build("${imageName}:${imageTag}", "-f $DEPLOY_SCRIPTS_DIR/app/$APP_NAME/Dockerfile .")
+                       def image = docker.build("${imageName}:${imageTag}", "-f app/$APP_NAME/Dockerfile .")
                        image.push()
                        image.push("latest")
                    }
