@@ -1,0 +1,85 @@
+pipeline {
+    environment {
+        CREDENTIALS_ID = "${GIT_CREDENTIALS_ID}"
+        DEPLOY_SCRIPTS_DIR = "deploy-scripts"
+        APP_NAME = 'mosstalk-admin-web'
+        GIT_REPO = 'http://gitlab.szyunjizn.info:9093/web/mosstalk-admin-web.git'
+    }
+    parameters {
+        gitParameter (
+                name: 'branch', defaultValue: 'master', branchFilter: 'origin/(.*)',
+                type: 'PT_BRANCH_TAG', sortMode: 'ASCENDING_SMART', selectedValue: 'DEFAULT',
+                listSize: '1', quickFilterEnabled: 'true', description: '选择构建分支/TAG',
+                useRepository: 'mosstalk-admin-web'
+        )
+        activeChoice (
+            name: 'deployNode',
+            description: '选择部署环境',
+            choiceType: 'PT_SINGLE_SELECT',
+            script: [
+                $class: 'ScriptlerScript',
+                scriptlerScriptId: 'RUN_NODE.groovy'
+            ]
+        )
+    }
+    agent { label 'master' }
+    stages {
+        stage('Checkout Repos') {
+            steps {
+                git branch: params.branch, credentialsId: CREDENTIALS_ID, url: GIT_REPO
+                stash name: 'sourceCode', includes: '**' // 暂存源码
+            }
+        }
+        stage('Npm Package') {
+            agent {
+                docker {
+                    image 'node:18-alpine'
+                }
+            }
+            steps {
+                unstash 'sourceCode' // 提取源码
+                sh '''
+                    export NODE_OPTIONS="--max-old-space-size=4096"
+                    npm install --registry=https://registry.npmmirror.com
+                    npm run build
+                  '''
+            }
+        }
+        stage('Docker Build & Push') {
+            steps {
+                dir("$DEPLOY_SCRIPTS_DIR") {
+                   git branch: "master", credentialsId: CREDENTIALS_ID, url: "$DEPLOY_SCRIPTS_REPO"
+                }
+                script {
+                   def imageName = "${DOCKER_REGISTRY_PATH}/$APP_NAME"
+                   def imageTag = sh(script: "git rev-parse --short HEAD", returnStdout: true).trim()
+                   docker.withRegistry("https://${DOCKER_REGISTRY}", 'docker-aliyun') {
+                       def image = docker.build("${imageName}:${imageTag}", "-f $DEPLOY_SCRIPTS_DIR/app/$APP_NAME/Dockerfile .")
+                       image.push()
+                       image.push("latest")
+                   }
+                   sh "docker rmi -f ${imageName} ${imageName}:${imageTag}"
+                }
+            }
+        }
+        stage("Deploy Service") {
+            agent { label "${deployNode}" }
+            steps {
+                dir("environment/$deployNode/$APP_NAME") {
+                    sh "sh ./deploy.sh"
+                    sh "docker image prune -f"
+                }
+            }
+        }
+    }
+
+    post {
+        success {
+            echo 'success'
+        }
+
+        failure {
+            echo 'failed'
+        }
+    }
+}
