@@ -26,7 +26,6 @@ pipeline {
     agent { label 'master' }
     stages {
         stage('Checkout and Build') {
-            agent { label 'master' }
             steps {
                 git branch: "${branch}", credentialsId: CREDENTIALS_ID, url: GIT_REPO
                 sh """
