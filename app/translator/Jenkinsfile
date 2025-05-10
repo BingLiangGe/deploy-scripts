@@ -43,10 +43,6 @@ pipeline {
         }
         stage('Docker Build & Push') {
             steps {
-                dir("$DEPLOY_SCRIPTS_DIR") {
-                    git branch: "master", credentialsId: CREDENTIALS_ID, url: "$DEPLOY_SCRIPTS_REPO"
-                }
-
                 script {
                     env.shortModuleName = sh(script: "echo ${module} | sed 's/^translator-//'", returnStdout: true).trim()
                     def imageTag = sh(script: "git rev-parse --short HEAD", returnStdout: true).trim()
@@ -66,10 +62,6 @@ pipeline {
         stage('Execute Remote Commands') {
             agent { label "${deployNode}" }
             steps {
-                dir("$DEPLOY_SCRIPTS_DIR") {
-                    git branch: "master", credentialsId: CREDENTIALS_ID, url: "$DEPLOY_SCRIPTS_REPO"
-                }
-
                 sh """
                     # 此变量必须，不然sh命令执行完后会kill掉进程
                     JENKINS_NODE_COOKIE=dontKillMe
