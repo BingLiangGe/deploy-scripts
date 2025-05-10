@@ -35,8 +35,7 @@ pipeline {
             agent {
                 docker {
                     image 'node:18-alpine'
-                    args "-v ./$APP_NAME:/app"
-                    args "-w /app"
+                    args "-v ./$APP_NAME:/app -w /app"
                 }
             }
             steps {
