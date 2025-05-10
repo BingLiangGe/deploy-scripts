@@ -23,10 +23,14 @@ pipeline {
         )
     }
     stages {
-        stage('Checkout SourceCode') {
+        stage('Checkout Repos') {
             agent { label 'master' }
             steps {
                 git branch: params.branch, credentialsId: CREDENTIALS_ID, url: GIT_REPO
+                dir("$DEPLOY_SCRIPTS_DIR") {
+                    git branch: "master", credentialsId: CREDENTIALS_ID, url: "$DEPLOY_SCRIPTS_REPO"
+                    stash name: 'deployScripts', includes: "environment/$deployNode/$APP_NAME/*.sh" // 暂存脚本
+                }
             }
         }
         stage('Npm Package') {
@@ -47,11 +51,6 @@ pipeline {
         stage('Docker Build & Push') {
             agent { label 'master' }
             steps {
-                dir("$DEPLOY_SCRIPTS_DIR") {
-                    git branch: "master", credentialsId: CREDENTIALS_ID, url: "$DEPLOY_SCRIPTS_REPO"
-                    stash name: 'deployScripts', includes: "environment/$deployNode/$APP_NAME/*.sh" // 暂存脚本
-                }
-
                 script {
                    def imageName = "${DOCKER_REGISTRY_PATH}/$APP_NAME"
                    def imageTag = sh(script: "git rev-parse --short HEAD", returnStdout: true).trim()
