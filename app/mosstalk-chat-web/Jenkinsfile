@@ -29,6 +29,7 @@ pipeline {
                 git branch: params.branch, credentialsId: CREDENTIALS_ID, url: GIT_REPO
                 dir("$DEPLOY_SCRIPTS_DIR") {
                     git branch: "master", credentialsId: CREDENTIALS_ID, url: "$DEPLOY_SCRIPTS_REPO"
+                    stash name: 'deployScripts', includes: "environment/$deployNode/$APP_NAME/*.sh" // 暂存脚本
                 }
             }
         }
@@ -37,50 +38,35 @@ pipeline {
                 docker { image 'node:18-alpine' }
             }
             steps {
-              sh 'npm install --registry=https://registry.npmmirror.com --force'
-              sh 'npm run build'
+              sh '''
+                export NODE_OPTIONS="--max-old-space-size=4096"
+                npm install --registry=https://registry.npmmirror.com
+                npm run build
+              '''
             }
         }
         stage('Docker Build & Push') {
+            agent { label 'master' }
             steps {
                 script {
-                   def tag = sh (script: 'git rev-parse --short HEAD', returnStdout: true).trim()
                    def imageName = "${DOCKER_REGISTRY_PATH}/$APP_NAME"
+                   def imageTag = sh(script: "git rev-parse --short HEAD", returnStdout: true).trim()
                    docker.withRegistry("https://${DOCKER_REGISTRY}", 'docker-aliyun') {
-                       def image = docker.build("${imageName}:${tag}", "-f $DEPLOY_SCRIPTS_DIR/app/mosstalk-chat-web/Dockerfile .")
+                       def image = docker.build("${imageName}:${imageTag}", "-f $DEPLOY_SCRIPTS_DIR/app/mosstalk-chat-web/Dockerfile .")
                        image.push()
-                       if ("$imageTag" != "") {
-                         image.push("$imageTag")
-                       }
-                       image.push('latest')
+                       image.push("latest")
                    }
                    sh "docker rmi -f ${imageName} ${imageName}-${imageTag}"
                 }
             }
         }
-//         stage("Deploy Service") {
-//             agent { label 'master' }
-//             steps {
-//                 script{
-//                     sh "cd deploy/docker && tar -czf ../${appName}-cicd.tar.gz ."
-//
-//                     def remote = [:]
-//                     remote.name = "${profile}"
-//                     remote.host = servers["${profile}"].host
-//                     remote.port = servers["${profile}"].port
-//                     remote.allowAnyHosts = true
-//
-//                     withCredentials([sshUserPrivateKey(credentialsId: remote.host, keyFileVariable: 'identity', passphraseVariable: '', usernameVariable: 'username')]) {
-//                         remote.user = username
-//                         remote.identityFile = identity
-//
-//                         sshPut remote: remote, from: 'deploy/medical-knowledge-system-ui-cicd.tar.gz', into: 'jenkins'
-//                         sshCommand remote: remote, command: 'tar -zxf ./jenkins/medical-knowledge-system-ui-cicd.tar.gz -C ./medical-knowledge-system/front'
-//                         sshCommand remote: remote, command:'zsh ./medical-knowledge-system/front/cicd'
-//                     }
-//                 }
-//             }
-//         }
+        stage("Deploy Service") {
+            agent { label "${deployNode}" }
+            steps {
+                unstash 'deployScripts' // 提取脚本
+                sh "chmod +x deploy.sh && ./deploy.sh"
+            }
+        }
     }
 
     post {
