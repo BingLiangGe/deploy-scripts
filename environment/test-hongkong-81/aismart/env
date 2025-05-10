@@ -1,4 +1,4 @@
 
 SPRING_PROFILES_ACTIVE=test
-LOG_FILE_PATH=$HOME/logs/aismart
+LOG_FILE_PATH=/app/logs
 JAVA_OPTS="$JAVA_OPTS -Dlogger.appName.enabled=false"
