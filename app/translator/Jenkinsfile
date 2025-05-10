@@ -43,7 +43,9 @@ pipeline {
         }
         stage('Docker Build & Push') {
             steps {
-                sh "ls -al"
+                dir("$DEPLOY_SCRIPTS_DIR") {
+                    git branch: "master", credentialsId: CREDENTIALS_ID, url: "$DEPLOY_SCRIPTS_REPO"
+                }
                 script {
                     env.shortModuleName = sh(script: "echo ${module} | sed 's/^translator-//'", returnStdout: true).trim()
                     def imageTag = sh(script: "git rev-parse --short HEAD", returnStdout: true).trim()
