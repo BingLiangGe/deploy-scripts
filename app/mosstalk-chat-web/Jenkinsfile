@@ -1,6 +1,7 @@
 pipeline {
     environment {
         CREDENTIALS_ID = "${GIT_CREDENTIALS_ID}"
+        DEPLOY_SCRIPTS_DIR = "deploy-scripts"
         APP_NAME = 'mosstalk-chat-web'
         GIT_REPO = 'http://gitlab.szyunjizn.info:9093/web/mosstalk-chat-web.git'
     }
@@ -26,11 +27,10 @@ pipeline {
             agent { label 'master' }
             steps {
                 git branch: params.branch, credentialsId: CREDENTIALS_ID, url: GIT_REPO
-//                 dir("$APP_NAME") {
-//                     git branch: params.branch, credentialsId: CREDENTIALS_ID, url: GIT_REPO
-//                     stash name: 'sourceCode', includes: "**" // 暂存代码
-//                 }
-                stash name: 'deployScripts', includes: "environment/$deployNode/$APP_NAME/*.sh" // 暂存脚本
+                dir("$DEPLOY_SCRIPTS_DIR") {
+                    git branch: "master", credentialsId: CREDENTIALS_ID, url: "$DEPLOY_SCRIPTS_REPO"
+                    stash name: 'deployScripts', includes: "environment/$deployNode/$APP_NAME/*.sh" // 暂存脚本
+                }
             }
         }
         stage('Npm Package') {
@@ -40,7 +40,6 @@ pipeline {
                 }
             }
             steps {
-                git branch: params.branch, credentialsId: CREDENTIALS_ID, url: GIT_REPO
                 sh '''
                     ls -al
                     export NODE_OPTIONS="--max-old-space-size=4096"
@@ -52,17 +51,15 @@ pipeline {
         stage('Docker Build & Push') {
             agent { label 'master' }
             steps {
-                dir("$APP_NAME") {
-                    script {
-                       def imageName = "${DOCKER_REGISTRY_PATH}/$APP_NAME"
-                       def imageTag = sh(script: "git rev-parse --short HEAD", returnStdout: true).trim()
-                       docker.withRegistry("https://${DOCKER_REGISTRY}", 'docker-aliyun') {
-                           def image = docker.build("${imageName}:${imageTag}", "-f ../app/mosstalk-chat-web/Dockerfile .")
-                           image.push()
-                           image.push("latest")
-                       }
-                       sh "docker rmi -f ${imageName} ${imageName}:${imageTag}"
-                    }
+                script {
+                   def imageName = "${DOCKER_REGISTRY_PATH}/$APP_NAME"
+                   def imageTag = sh(script: "git rev-parse --short HEAD", returnStdout: true).trim()
+                   docker.withRegistry("https://${DOCKER_REGISTRY}", 'docker-aliyun') {
+                       def image = docker.build("${imageName}:${imageTag}", "-f $DEPLOY_SCRIPTS_DIR/app/mosstalk-chat-web/Dockerfile .")
+                       image.push()
+                       image.push("latest")
+                   }
+                   sh "docker rmi -f ${imageName} ${imageName}:${imageTag}"
                 }
             }
         }
