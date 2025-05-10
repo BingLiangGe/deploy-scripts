@@ -59,6 +59,7 @@ pipeline {
                        image.push()
                        image.push("latest")
                    }
+                   sh "docker rmi -f ${imageName} ${imageName}"
                    sh "docker rmi -f ${imageName} ${imageName}:${imageTag}"
                 }
             }
@@ -69,6 +70,7 @@ pipeline {
                 unstash 'deployScripts' // 提取脚本
                 dir("environment/$deployNode/$APP_NAME") {
                     sh "chmod +x deploy.sh && ./deploy.sh"
+                    sh "docker image prune -f"
                 }
             }
         }
