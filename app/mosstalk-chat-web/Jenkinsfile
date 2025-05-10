@@ -47,6 +47,10 @@ pipeline {
         }
         stage('Docker Build & Push') {
             steps {
+                dir("$DEPLOY_SCRIPTS_DIR") {
+                    git branch: "master", credentialsId: CREDENTIALS_ID, url: "$DEPLOY_SCRIPTS_REPO"
+                }
+
                 script {
                    def imageName = "${DOCKER_REGISTRY_PATH}/$APP_NAME"
                    def imageTag = sh(script: "git rev-parse --short HEAD", returnStdout: true).trim()
