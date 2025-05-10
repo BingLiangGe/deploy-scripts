@@ -51,6 +51,7 @@ pipeline {
                    git branch: "master", credentialsId: CREDENTIALS_ID, url: "$DEPLOY_SCRIPTS_REPO"
                 }
                 script {
+                   sh "ls -al"
                    def imageName = "${DOCKER_REGISTRY_PATH}/$APP_NAME"
                    def imageTag = sh(script: "git rev-parse --short HEAD", returnStdout: true).trim()
                    docker.withRegistry("https://${DOCKER_REGISTRY}", 'docker-aliyun') {
