@@ -10,7 +10,7 @@ pipeline {
                 name: 'branch', defaultValue: 'master', branchFilter: 'origin/(.*)',
                 type: 'PT_BRANCH_TAG', sortMode: 'ASCENDING_SMART', selectedValue: 'DEFAULT',
                 listSize: '1', quickFilterEnabled: 'true', description: '选择构建分支/TAG',
-                useRepository: "$GIT_REPO"
+                useRepository: "${env.GIT_REPO}"
         )
         activeChoice (
             name: 'deployNode',
