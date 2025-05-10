@@ -64,7 +64,9 @@ pipeline {
             agent { label "${deployNode}" }
             steps {
                 unstash 'deployScripts' // 提取脚本
-                sh "chmod +x deploy.sh && ./deploy.sh"
+                dir("environment/$deployNode/$APP_NAME") {
+                    sh "chmod +x deploy.sh && ./deploy.sh"
+                }
             }
         }
     }
