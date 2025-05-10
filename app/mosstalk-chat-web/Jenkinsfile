@@ -25,19 +25,19 @@ pipeline {
         stage('Checkout Repos') {
             agent { label 'master' }
             steps {
-//                 dir("$APP_NAME") {
-//                     git branch: params.branch, credentialsId: CREDENTIALS_ID, url: GIT_REPO
-//                 }
-                checkout([
-                    $class: 'GitSCM',
-                    branches: [[name: params.branch]],
-                    extensions: [
-                        [$class: 'RelativeTargetDirectory', relativeTargetDir: "$APP_NAME"]
-                    ],
-                    userRemoteConfigs: [
-                        [url: GIT_REPO, credentialsId: CREDENTIALS_ID]
-                    ]
-                ])
+                dir("$APP_NAME") {
+                    git branch: params.branch, credentialsId: CREDENTIALS_ID, url: GIT_REPO
+                }
+//                 checkout([
+//                     $class: 'GitSCM',
+//                     branches: [[name: params.branch]],
+//                     extensions: [
+//                         [$class: 'RelativeTargetDirectory', relativeTargetDir: "$APP_NAME"]
+//                     ],
+//                     userRemoteConfigs: [
+//                         [url: GIT_REPO, credentialsId: CREDENTIALS_ID]
+//                     ]
+//                 ])
                 stash name: 'deployScripts', includes: "environment/$deployNode/$APP_NAME/*.sh" // 暂存脚本
             }
         }
@@ -49,6 +49,7 @@ pipeline {
             }
             steps {
                 sh '''
+                    ls -al
                     cd $APP_NAME
                     export NODE_OPTIONS="--max-old-space-size=4096"
                     npm install --registry=https://registry.npmmirror.com
