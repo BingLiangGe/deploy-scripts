@@ -5,7 +5,6 @@ pipeline {
         APP_NAME = 'mosstalk-chat-web'
         GIT_REPO = 'http://gitlab.szyunjizn.info:9093/web/mosstalk-chat-web.git'
     }
-    agent { label 'master' }
     parameters {
         gitParameter (
                 name: 'branch', defaultValue: 'master', branchFilter: 'origin/(.*)',
@@ -22,15 +21,16 @@ pipeline {
             ]
         )
     }
+    agent { label 'master' }
     stages {
         stage('Checkout Repos') {
             steps {
                 git branch: params.branch, credentialsId: CREDENTIALS_ID, url: GIT_REPO
-                stash name: 'sourceCode', includes: '**'
+                stash name: 'sourceCode', includes: '**' // 暂存源码
 
                 dir("$DEPLOY_SCRIPTS_DIR") {
                     git branch: "master", credentialsId: CREDENTIALS_ID, url: "$DEPLOY_SCRIPTS_REPO"
-                    stash name: 'deployScripts', includes: "environment/$deployNode/$APP_NAME/*.sh" // 暂存部署脚本
+                    stash name: 'deployScripts', includes: "environment/$deployNode/$APP_NAME/*.sh" // 暂存脚本
                 }
             }
         }
@@ -41,9 +41,8 @@ pipeline {
                 }
             }
             steps {
-                unstash 'sourceCode'
+                unstash 'sourceCode' // 提取源码
                 sh '''
-                    ls -al
                     export NODE_OPTIONS="--max-old-space-size=4096"
                     npm install --registry=https://registry.npmmirror.com
                     npm run build
