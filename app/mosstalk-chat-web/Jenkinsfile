@@ -58,7 +58,6 @@ pipeline {
                        image.push()
                        image.push("latest")
                    }
-                   sh "docker rmi -f ${imageName} ${imageName}"
                    sh "docker rmi -f ${imageName} ${imageName}:${imageTag}"
                 }
             }
