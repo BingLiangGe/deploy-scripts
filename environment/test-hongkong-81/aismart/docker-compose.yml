@@ -10,7 +10,7 @@ services:
     restart: always
     env_file: env
     ports:
-      - 30330:8080
+      - 7001:8080
     volumes:
       - /etc/localtime:/etc/localtime
       - $HOME/logs/aismart:/app/logs
