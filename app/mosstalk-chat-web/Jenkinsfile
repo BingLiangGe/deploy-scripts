@@ -32,11 +32,11 @@ pipeline {
             }
         }
         stage('Npm Package') {
-            dir("$APP_NAME") {
-                agent {
-                    docker { image 'node:18-alpine' }
-                }
-                steps {
+            agent {
+                docker { image 'node:18-alpine' }
+            }
+            steps {
+                dir("$APP_NAME") {
                     sh '''
                         export NODE_OPTIONS="--max-old-space-size=4096"
                         npm install --registry=https://registry.npmmirror.com
@@ -46,9 +46,9 @@ pipeline {
             }
         }
         stage('Docker Build & Push') {
-            dir("$APP_NAME") {
-                agent { label 'master' }
-                steps {
+            agent { label 'master' }
+            steps {
+                dir("$APP_NAME") {
                     script {
                        def imageName = "${DOCKER_REGISTRY_PATH}/$APP_NAME"
                        def imageTag = sh(script: "git rev-parse --short HEAD", returnStdout: true).trim()
