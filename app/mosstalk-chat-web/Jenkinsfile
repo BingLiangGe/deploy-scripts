@@ -23,15 +23,18 @@ pipeline {
     }
     stages {
         stage('Checkout Repos') {
+            agent { label 'master' }
             steps {
                 dir("$APP_NAME") {
                     git branch: params.branch, credentialsId: CREDENTIALS_ID, url: GIT_REPO
+                    stash name: 'sourceCode', includes: "**" // 暂存代码
                 }
                 stash name: 'deployScripts', includes: "environment/$deployNode/$APP_NAME/*.sh" // 暂存脚本
             }
         }
         stage('Npm Package') {
             agent {
+                unstash 'deployScripts' // 提取代码
                 docker {
                     image 'node:18-alpine'
                 }
