@@ -32,21 +32,18 @@ pipeline {
             }
         }
         stage('Npm Package') {
-            steps {
-                dir("$APP_NAME") {
-                    stage('Child Stage in Docker') {
-                        agent {
-                            docker { image 'node:18-alpine' }
-                        }
-                        steps {
-                            sh '''
-                                export NODE_OPTIONS="--max-old-space-size=4096"
-                                npm install --registry=https://registry.npmmirror.com
-                                npm run build
-                              '''
-                        }
-                    }
+            agent {
+                docker {
+                    image 'node:18-alpine'
                 }
+            }
+            steps {
+                sh '''
+                    cd $APP_NAME
+                    export NODE_OPTIONS="--max-old-space-size=4096"
+                    npm install --registry=https://registry.npmmirror.com
+                    npm run build
+                  '''
             }
         }
         stage('Docker Build & Push') {
