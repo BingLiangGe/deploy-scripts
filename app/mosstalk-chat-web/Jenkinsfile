@@ -33,8 +33,9 @@ pipeline {
         }
         stage('Npm Package') {
             agent {
-                dir("$APP_NAME") {
-                    docker { image 'node:18-alpine' }
+                docker {
+                    image 'node:18-alpine'
+                    args "-v $APP_NAME:/app"
                 }
             }
             steps {
