@@ -43,7 +43,7 @@ pipeline {
         }
         stage('Docker Build & Push') {
             steps {
-                unstash 'sourceCode' // 提取源码
+                sh "ls -al"
                 script {
                     env.shortModuleName = sh(script: "echo ${module} | sed 's/^translator-//'", returnStdout: true).trim()
                     def imageTag = sh(script: "git rev-parse --short HEAD", returnStdout: true).trim()
