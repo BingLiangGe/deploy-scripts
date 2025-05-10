@@ -65,15 +65,14 @@ pipeline {
         stage('Execute Remote Commands') {
             agent { label "${deployNode}" }
             steps {
-                sh """
-                    # 此变量必须，不然sh命令执行完后会kill掉进程
-                    JENKINS_NODE_COOKIE=dontKillMe
-
-                    rm -rf ~/app/translator/* && cd ~/app/translator
-                    cp -r /var/jenkins/workspace/$APP_NAME/environment/$deployNode/$APP_NAME/* ~/app/translator
-                    docker-compose up --pull always -d $shortModuleName
-                    docker image prune -f
-                """
+                dir("environment/$deployNode/$APP_NAME") {
+                    sh """
+                        # 此变量必须，不然sh命令执行完后会kill掉进程
+                        JENKINS_NODE_COOKIE=dontKillMe
+                        ./deploy.sh
+                    """
+                    sh "docker image prune -f"
+                }
             }
         }
     }
