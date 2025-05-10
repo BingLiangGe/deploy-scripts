@@ -16,7 +16,7 @@ sudo apt-get install -y apt-transport-https ca-certificates curl software-proper
 # 添加Docker的官方GPG密钥
 curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo gpg --dearmor -o /usr/share/keyrings/docker-archive-keyring.gpg
 # 设置稳定版仓库
-echo "deb [arch=amd64 signed-by=/usr/share/keyrings/docker-archive-keyring.gpg] https://download.docker.com/linux/ubuntu focal stable" | sudo tee /etc/apt/sources.list.d/docker.list > /dev/null
+echo "deb [arch=amd64 signed-by=/usr/share/keyrings/docker-archive-keyring.gpg] https://download.docker.com/linux/ubuntu $(lsb_release -cs 2>/dev/null) stable" | sudo tee /etc/apt/sources.list.d/docker.list > /dev/null
 # 更新APT包索引
 sudo apt-get update
 # 安装Docker CE

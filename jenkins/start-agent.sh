@@ -1,8 +1,7 @@
 #!/bin/bash
-
-JNLP_URL=http://47.112.130.100:18080/computer/%E6%96%B0%E8%AF%91%2D%E5%BE%AE%E8%BD%AF%E4%BA%91/jenkins-agent.jnlp
-SECRET=85ab305b40125972530717c7e113af4f3a3b91679f898284937b2dc8e352df15
-WORK_DIR="/mnt/jenkins"
+WORK_DIR="$HOME/tools/jenkins"
+SECRET=77e255ad2ce7ea1646e2592fdb7a2b976d92c970ab0aa25a6bee3465187b843b
+JNLP_URL=http://47.112.130.100:18080/computer/%E6%B5%8B%E8%AF%95%E9%A6%99%E6%B8%AF%2D81/jenkins-agent.jnlp
 
 AGENT_JAR_URL=http://47.112.130.100:18080/jnlpJars/agent.jar
 JAVA_BIN=$PWD/jdk11/bin

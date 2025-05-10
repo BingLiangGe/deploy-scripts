@@ -1,0 +1,95 @@
+pipeline {
+    environment {
+        CREDENTIALS_ID = "${GIT_CREDENTIALS_ID}"
+        DEPLOY_SCRIPTS_DIR = 'deploy-scripts'
+        APP_NAME = 'mosstalk-chat-web'
+        GIT_REPO = 'http://gitlab.szyunjizn.info:9093/web/mosstalk-chat-web.git'
+    }
+    agent none
+    parameters {
+        gitParameter (
+                name: 'branch', defaultValue: 'master', branchFilter: 'origin/(.*)',
+                type: 'PT_BRANCH_TAG', sortMode: 'ASCENDING_SMART', selectedValue: 'DEFAULT',
+                listSize: '1', quickFilterEnabled: 'true', description: '选择构建分支/TAG'
+        )
+        activeChoice (
+            name: 'deployNode',
+            description: '选择部署环境',
+            choiceType: 'PT_SINGLE_SELECT',
+            script: [
+                $class: 'ScriptlerScript',
+                scriptlerScriptId: 'RUN_NODE.groovy'
+            ]
+        )
+    }
+    stages {
+        stage('Checkout Repos') {
+            agent { label 'master' }
+            steps {
+                git branch: params.branch, credentialsId: CREDENTIALS_ID, url: GIT_REPO
+                dir("$DEPLOY_SCRIPTS_DIR") {
+                    git branch: "master", credentialsId: CREDENTIALS_ID, url: "$DEPLOY_SCRIPTS_REPO"
+                }
+            }
+        }
+        stage('Npm Package') {
+            agent {
+                docker { image 'node:18-alpine' }
+            }
+            steps {
+              sh 'npm install --registry=https://registry.npmmirror.com --force'
+              sh 'npm run build'
+            }
+        }
+        stage('Docker Build & Push') {
+            steps {
+                script {
+                   def tag = sh (script: 'git rev-parse --short HEAD', returnStdout: true).trim()
+                   def imageName = "${DOCKER_REGISTRY_PATH}/$APP_NAME"
+                   docker.withRegistry("https://${DOCKER_REGISTRY}", 'docker-aliyun') {
+                       def image = docker.build("${imageName}:${tag}", "-f $DEPLOY_SCRIPTS_DIR/app/mosstalk-chat-web/Dockerfile .")
+                       image.push()
+                       if ("$imageTag" != "") {
+                         image.push("$imageTag")
+                       }
+                       image.push('latest')
+                   }
+                   sh "docker rmi -f ${imageName} ${imageName}-${imageTag}"
+                }
+            }
+        }
+//         stage("Deploy Service") {
+//             agent { label 'master' }
+//             steps {
+//                 script{
+//                     sh "cd deploy/docker && tar -czf ../${appName}-cicd.tar.gz ."
+//
+//                     def remote = [:]
+//                     remote.name = "${profile}"
+//                     remote.host = servers["${profile}"].host
+//                     remote.port = servers["${profile}"].port
+//                     remote.allowAnyHosts = true
+//
+//                     withCredentials([sshUserPrivateKey(credentialsId: remote.host, keyFileVariable: 'identity', passphraseVariable: '', usernameVariable: 'username')]) {
+//                         remote.user = username
+//                         remote.identityFile = identity
+//
+//                         sshPut remote: remote, from: 'deploy/medical-knowledge-system-ui-cicd.tar.gz', into: 'jenkins'
+//                         sshCommand remote: remote, command: 'tar -zxf ./jenkins/medical-knowledge-system-ui-cicd.tar.gz -C ./medical-knowledge-system/front'
+//                         sshCommand remote: remote, command:'zsh ./medical-knowledge-system/front/cicd'
+//                     }
+//                 }
+//             }
+//         }
+    }
+
+    post {
+        success {
+            echo 'success'
+        }
+
+        failure {
+            echo 'failed'
+        }
+    }
+}

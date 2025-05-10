@@ -6,12 +6,12 @@ services:
     container_name: mongo
     image: bitnami/mongodb:5.0.5
     ports:
-      - "127.0.0.1:27017:27017"
+      - 27017:27017
     volumes:
       - mongodb_data:/bitnami/mongodb
     environment:
       - MONGODB_ROOT_USER=admin
-      - MONGODB_ROOT_PASSWORD=bILsZ2pE90xk
+      - MONGODB_ROOT_PASSWORD=123456
       - MONGODB_DATABASE=translation
       - MONGODB_EXTRA_FLAGS=--wiredTigerCacheSizeGB=2
 

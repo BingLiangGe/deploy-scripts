@@ -1,0 +1,8 @@
+#!/bin/bash
+
+APP_NAME=mosstalk-chat-web
+IMAGE_NAME=registry.cn-shenzhen.aliyuncs.com/yj_space/$APP_NAME
+
+docker create -t --name $APP_NAME $IMAGE_NAME
+docker cp "$APP_NAME:/app" /opt/nginx/html/aismart/talk
+docker rm $APP_NAME

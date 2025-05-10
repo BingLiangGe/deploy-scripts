@@ -1,0 +1,78 @@
+pipeline {
+    environment {
+        CREDENTIALS_ID = '1742eef9-15dd-44ef-bfc5-1d885edeca09'
+        GIT_REPO = 'http://gitlab.szyunjizn.info:9093/face/yunji-translator-master.git'
+        DOCKER_REGISTRY = 'registry-vpc.cn-shenzhen.aliyuncs.com'
+        DOCKER_REGISTRY_PATH = "$DOCKER_REGISTRY/yj_space"
+    }
+    agent none
+    parameters {
+        gitParameter (
+                name: 'branch', defaultValue: 'develop', branchFilter: 'origin/(.*)',
+                type: 'PT_BRANCH_TAG', sortMode: 'ASCENDING_SMART', selectedValue: 'DEFAULT',
+                listSize: '1', quickFilterEnabled: 'true', description: '选择构建分支/TAG'
+        )
+        choice (
+            name: 'module', choices: [
+                'translator-admin',
+                'translator-api',
+                'translator-auth',
+                'translator-gateway',
+                'translator-ws-gateway',
+            ], description: '选择构建模块'
+        )
+        activeChoice (
+            name: 'deployNode',
+            description: '选择部署环境',
+            choiceType: 'PT_SINGLE_SELECT',
+            script: [
+                $class: 'ScriptlerScript',
+                scriptlerScriptId: 'RUN_NODE.groovy'
+            ]
+        )
+    }
+    stages {
+        stage('Checkout & Package') {
+            agent { label 'master' }
+            steps {
+                git branch: "${branch}", credentialsId: CREDENTIALS_ID, url: GIT_REPO
+                sh """
+                    mvn -pl $module -am clean install -DskipTests
+                """
+            }
+        }
+        stage('Docker Build & Push') {
+            agent { label 'master' }
+            steps {
+                script {
+                    env.shortModuleName = sh(script: "echo ${module} | sed 's/^translator-//'", returnStdout: true).trim()
+                    def imageTag = sh(script: "git rev-parse --short HEAD", returnStdout: true).trim()
+                    def imageName = "$DOCKER_REGISTRY_PATH/translator:${shortModuleName}"
+                    docker.withRegistry("https://$DOCKER_REGISTRY", "docker-aliyun") {
+                        def image = docker.build(
+                            "${imageName}-${imageTag}",
+                            "--build-arg JAR_NAME=${module}.jar -f deploy/docker/Dockerfile ${module}/target"
+                        )
+                        image.push()
+                        image.push("${env.shortModuleName}")
+                    }
+                    sh "docker rmi -f ${imageName} ${imageName}-${imageTag}"
+                }
+            }
+        }
+        stage('Execute Remote Commands') {
+            steps {
+                node("$deployNode") {
+                    sh """
+                        # 此变量必须，不然sh命令执行完后会kill掉进程
+                        JENKINS_NODE_COOKIE=dontKillMe
+
+                        cd ~/app/translator
+                        docker-compose up --pull always -d "${env.shortModuleName}"
+                        docker image prune -f
+                    """
+                }
+            }
+        }
+    }
+}

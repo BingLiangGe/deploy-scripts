@@ -21,7 +21,7 @@ pipeline {
             ], description: '选择构建模块'
         )
         choice (name: 'deployNode', choices: [
-            'test-hongkong-81', 'prod-hongkong-106', 'newtransx-azure'
+            'test-hongkong-81', 'prod-hongkong-106'
         ], description: '选择部署环境')
     }
     stages {
@@ -32,7 +32,7 @@ pipeline {
                 script {
                     if ("$deployNode" == "$TEST_NODE") {
                         sh '''
-                            mvn -pl $module -am clean install -DskipTests
+                            mvn -U -pl $module -am clean install -DskipTests
                         '''
                         sshPublisher(
                             publishers: [
@@ -55,7 +55,7 @@ pipeline {
                         )
                     } else {
                         sh '''
-                            mvn -pl $module -am clean install deploy:deploy-file -DskipTests \
+                            mvn -U -pl $module -am clean install deploy:deploy-file -DskipTests \
                                 -Dfile=$module/target/$module.jar \
                                 -DpomFile=$module/pom.xml \
                                 -DrepositoryId=repo \
