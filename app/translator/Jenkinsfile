@@ -33,7 +33,7 @@ pipeline {
     stages {
         stage('Checkout & Package') {
             steps {
-                git branch: "${branch}", credentialsId: CREDENTIALS_ID, url: GIT_REPO
+                git branch: "${branch}", credentialsId: CREDENTIALS_ID, url: GIT_REPO,  useRepository: 'yunji-translator-master'
                 sh """
                     mvn -pl $module -am clean install -DskipTests
                 """
