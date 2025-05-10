@@ -2,7 +2,7 @@ pipeline {
     environment {
         CREDENTIALS_ID = "${GIT_CREDENTIALS_ID}"
         APP_NAME = 'mosstalk-chat-web'
-        APP_PATH = "$WORKSPACE/$APP_NAME"
+        APP_PATH = "${pwd()}/$APP_NAME"
         GIT_REPO = 'http://gitlab.szyunjizn.info:9093/web/mosstalk-chat-web.git'
     }
     agent none
