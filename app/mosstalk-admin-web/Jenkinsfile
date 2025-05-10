@@ -43,7 +43,7 @@ pipeline {
                     npm install --registry=https://registry.npmmirror.com
                     npm run build
                   '''
-                stash name: 'dist', includes: 'dist' // 暂存构建产物
+                stash name: 'dist', includes: 'dist/**' // 暂存构建产物
             }
         }
         stage('Docker Build & Push') {
