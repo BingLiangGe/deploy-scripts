@@ -17,7 +17,7 @@ ADD $JAR_NAME .
 CMD if [ "$REMOTE_DEBUG" == "true" ]; then \
         JVM_OPTS="-agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=$REMOTE_DEBUG_PORT $JVM_OPTS"; \
     fi;\
-    java $JVM_OPTS $JAVA_OPTS \
+    exec java $JVM_OPTS $JAVA_OPTS \
     -Djava.awt.headless=true \
     -Dlog4j2.formatMsgNoLookups=true \
     -Dfile.encoding=UTF-8 -Dsun.jnu.encoding=UTF-8 \
