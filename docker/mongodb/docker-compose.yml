@@ -19,4 +19,4 @@ services:
 # docker exec -it mongo bash
 # mongo -u admin -p 123456
 # use translation
-# db.createUser({user: "admin", pwd: "123456", roles : [{role: "readWrite", db: "translation"}]});
+# db.createUser({user: "admin", pwd: "bILsZ2pE90xk", roles : [{role: "readWrite", db: "translation"}]});

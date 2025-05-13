@@ -68,7 +68,7 @@ pipeline {
             agent { label "${deployNode}" }
             steps {
                 dir("environment/$deployNode/$APP_NAME") {
-                    sh "sh ./deploy.sh"
+                    sh "bash ./deploy.sh"
                     sh "docker image prune -f"
                 }
             }
