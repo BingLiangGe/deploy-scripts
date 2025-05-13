@@ -16,17 +16,17 @@ for server in "${APP_SERVERS[@]}"; do
     sleep 30
   fi
 
-  ssh -i ssh_secret_key.pem root@$server "
+  ssh -i ../ssh_secret_key.pem root@$server "
     [ -d $APP_DIR_PATH ] || mkdir -p $APP_DIR_PATH
     rm -rf $APP_DIR_PATH/* && cd $APP_DIR_PATH
   "
 
-  scp -i ssh_secret_key.pem -r \
+  scp -i ../ssh_secret_key.pem -r \
   env \
   docker-compose.yml \
   root@$server:$APP_DIR_PATH
 
-  ssh -i ssh_secret_key.pem root@$server "
+  ssh -i ../ssh_secret_key.pem root@$server "
     docker-compose up --pull always -d $APP_NAME
   "
 
