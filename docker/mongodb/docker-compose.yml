@@ -5,6 +5,7 @@ services:
   mongo:
     container_name: mongo
     image: bitnami/mongodb:5.0.5
+    restart: always
     ports:
       - 27017:27017
     volumes:
@@ -16,6 +17,6 @@ services:
       - MONGODB_EXTRA_FLAGS=--wiredTigerCacheSizeGB=2
 
 # docker exec -it mongo bash
-# mongo -u admin -p bILsZ2pE90xk
+# mongo -u admin -p 123456
 # use translation
-# db.createUser({user: "admin", pwd: "bILsZ2pE90xk", roles : [{role: "readWrite", db: "translation"}]});
+# db.createUser({user: "admin", pwd: "123456", roles : [{role: "readWrite", db: "translation"}]});

@@ -5,8 +5,9 @@ services:
   redis:
     container_name: redis
     image: redis:6-alpine
+    restart: always
     ports:
-      - "127.0.0.1:6379:6379"
+      - 6379:6379
     volumes:
       - ./redis.conf:/data/redis.conf
       - redis_data:/data
