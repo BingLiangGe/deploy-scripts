@@ -8,7 +8,7 @@ APP_SERVER=192.168.0.43
 
 chmod 600 ../ssh_secret_key.pem
 
-ssh -i ../ssh_secret_key.pem root@$server "
+ssh -i ../ssh_secret_key.pem root@$APP_SERVER "
     [ -d $APP_DIR_PATH ] || mkdir -p $APP_DIR_PATH
     rm -rf $APP_DIR_PATH/*
   "
@@ -18,7 +18,7 @@ scp -i ../ssh_secret_key.pem -r \
   docker-compose.yml \
   root@$APP_SERVER:$APP_DIR_PATH
 
-ssh -i ../ssh_secret_key.pem root@$server "
+ssh -i ../ssh_secret_key.pem root@$APP_SERVER "
     cd $APP_DIR_PATH
     docker-compose up --pull always -d
   "
