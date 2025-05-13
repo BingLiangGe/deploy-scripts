@@ -1,5 +1,3 @@
 
-SPRING_PROFILES_ACTIVE=prod
-#DUBBO_IP_TO_REGISTRY=172.31.30.192
-#DUBBO_IP_TO_BIND=172.31.30.192
-JAVA_OPTS="-Dnacos.host-ip=172.31.30.192 -Dlogger.appName.enabled=false"
+SPRING_PROFILES_ACTIVE=prod-hzh
+JAVA_OPTS="-Dnacos.host-ip=192.168.0.43 -Dlogger.appName.enabled=false"
