@@ -20,7 +20,7 @@ for server in "${APP_SERVERS[@]}"; do
 
   ssh -i ../ssh_secret_key.pem root@$server "
     [ -d $APP_DIR_PATH ] || mkdir -p $APP_DIR_PATH
-    rm -rf $APP_DIR_PATH/* && cd $APP_DIR_PATH
+    rm -rf $APP_DIR_PATH/*
   "
 
   scp -i ../ssh_secret_key.pem -r \
@@ -29,6 +29,7 @@ for server in "${APP_SERVERS[@]}"; do
   root@$server:$APP_DIR_PATH
 
   ssh -i ../ssh_secret_key.pem root@$server "
+    cd $APP_DIR_PATH
     docker-compose up --pull always -d $APP_NAME
   "
 
