@@ -9,6 +9,8 @@ APP_DIR_PATH=app/$APP_DIR_NAME
 is_first=0
 APP_SERVERS=("192.168.0.43" "192.168.0.44") # 应用服务器
 
+chmod 600 ../ssh_secret_key.pem
+
 for server in "${APP_SERVERS[@]}"; do
   if [ $is_first -eq 0 ]; then
     is_first=1
