@@ -1,0 +1,15 @@
+version: "3"
+networks:
+  default:
+    external: true
+    name: app
+services:
+  aismart:
+    container_name: aismart
+    image: registry.cn-shenzhen.aliyuncs.com/yj_space/mosstalk-biz
+    restart: always
+    network_mode: host
+    env_file: env
+    volumes:
+      - /etc/localtime:/etc/localtime
+      - $HOME/logs/aismart:/app/logs
