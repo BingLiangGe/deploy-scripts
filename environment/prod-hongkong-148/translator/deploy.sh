@@ -15,6 +15,7 @@ for server in "${APP_SERVERS[@]}"; do
   if [ $is_first -eq 0 ]; then
     is_first=1
   else
+    echo "Wait ws-gateway starting ......"
     sleep 30
   fi
 
@@ -31,6 +32,7 @@ for server in "${APP_SERVERS[@]}"; do
   ssh -i ../ssh_secret_key.pem root@$server "
     cd $APP_DIR_PATH
     docker-compose up --pull always -d $APP_NAME
+    docker image prune -f
   "
 
   echo "Deploy translator-$APP_NAME success on server: $server"

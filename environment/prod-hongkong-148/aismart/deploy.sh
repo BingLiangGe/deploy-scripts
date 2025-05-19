@@ -21,4 +21,5 @@ scp -i ../ssh_secret_key.pem -r \
 ssh -i ../ssh_secret_key.pem root@$APP_SERVER "
     cd $APP_DIR_PATH
     docker-compose up --pull always -d
+    docker image prune -f
   "
