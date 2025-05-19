@@ -27,7 +27,10 @@ pipeline {
             choiceType: 'PT_SINGLE_SELECT',
             script: [
                 $class: 'ScriptlerScript',
-                scriptlerScriptId: 'RUN_NODE.groovy'
+                scriptlerScriptId: 'RUN_NODE.groovy',
+                parameters: [
+                  [name:'excludeNodes', value: '']
+                ]
             ]
         )
     }
