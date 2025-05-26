@@ -1,0 +1,67 @@
+networks:
+  default:
+    external: true
+    name: app
+services:
+  gateway:
+    container_name: translator-gateway
+    image: registry.cn-shenzhen.aliyuncs.com/yj_space/translator:gateway
+    restart: always
+    env_file: env/env-gateway
+    ports:
+      - 30330:8080
+    volumes:
+      - /etc/localtime:/etc/localtime
+      - $HOME/logs/translator/gateway:/app/logs
+  ws-gateway:
+    container_name: translator-ws-gateway
+    image: registry.cn-shenzhen.aliyuncs.com/yj_space/translator:ws-gateway
+    restart: always
+    env_file: env/env-ws-gateway
+    ports:
+      - 30336:30336
+    volumes:
+      - /etc/localtime:/etc/localtime
+      - $HOME/logs/translator/ws-gateway:/app/logs
+    depends_on:
+      - admin
+  admin:
+    container_name: translator-admin
+    image: registry.cn-shenzhen.aliyuncs.com/yj_space/translator:admin
+    restart: always
+    network_mode: host
+    env_file: env/env-admin
+    #ports:
+    #  - 30331:30331
+    #  - 30341:30341
+    volumes:
+      - /etc/localtime:/etc/localtime
+      - $HOME/logs/translator/admin:/app/logs
+  api:
+    container_name: translator-api
+    image: registry.cn-shenzhen.aliyuncs.com/yj_space/translator:api
+    restart: always
+    network_mode: host
+    env_file: env/env-api
+    #ports:
+    #  - 30332:30332
+    #  - 30342:30342
+    volumes:
+      - /etc/localtime:/etc/localtime
+      - $HOME/logs/translator/api:/app/logs
+    depends_on:
+      - admin
+  auth:
+    container_name: translator-auth
+    image: registry.cn-shenzhen.aliyuncs.com/yj_space/translator:auth
+    restart: always
+    network_mode: host
+    env_file: env/env-auth
+    #ports:
+    #  - 30333:30333
+    #  - 30343:30343
+    volumes:
+      - /etc/localtime:/etc/localtime
+      - $HOME/logs/translator/auth:/app/logs
+    depends_on:
+      - admin

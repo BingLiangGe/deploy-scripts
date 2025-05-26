@@ -27,7 +27,7 @@ sudo systemctl status docker
 sudo systemctl enable docker
 
 # 安装docker-compose
-sudo curl -L https://github.com/docker/compose/releases/download/$(curl -s https://api.github.com/repos/docker/compose/releases/latest \
-  | grep -Po '"tag_name": "\K.*\d')/docker-compose-$(uname -s)-$(uname -m) -o /usr/local/bin/docker-compose
+sudo curl -L "https://github.com/docker/compose/releases/download/$(curl -s https://api.github.com/repos/docker/compose/releases/latest \
+  | grep -Po '"tag_name": "\K.*\d')/docker-compose-$(uname -s)-$(uname -m)" -o /usr/local/bin/docker-compose
 # 授权docker-compose可执行权限
 sudo chmod +x /usr/local/bin/docker-compose
