@@ -1,4 +1,5 @@
 
 SPRING_PROFILES_ACTIVE=test
 SERVER_PORT=7002
+LOG_FILE_PATH=/app/logs
 JAVA_OPTS="$JAVA_OPTS -Dlogger.appName.enabled=false"
