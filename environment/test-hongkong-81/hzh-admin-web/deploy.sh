@@ -1,0 +1,12 @@
+#!/bin/bash
+set -e
+
+APP_NAME=hzh-admin-web
+IMAGE_NAME=registry.cn-shenzhen.aliyuncs.com/yj_space/$APP_NAME
+DEPLOY_PATH=/opt/nginx/html/aismart/hzh-admin
+
+docker pull $IMAGE_NAME
+docker create -t --name $APP_NAME $IMAGE_NAME
+rm -rf $DEPLOY_PATH/*
+docker cp $APP_NAME:/usr/share/nginx/html/dist/. $DEPLOY_PATH
+docker rm $APP_NAME && docker rmi $IMAGE_NAME
