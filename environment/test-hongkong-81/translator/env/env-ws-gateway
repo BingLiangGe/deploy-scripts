@@ -6,5 +6,5 @@
 
 SPRING_PROFILES_ACTIVE=test
 NACOS_HOST_IP=translator-ws-gateway
-JAVA_OPTS="-Dlogger.appName.enabled=false"
+JAVA_OPTS="-Ddubbo.consumer.check=false -Dlogger.appName.enabled=false"
 JNA_LIBRARY_PATH=./native
