@@ -1,3 +1,4 @@
 
 SPRING_PROFILES_ACTIVE=prod-hzh
+NACOS_URL=47.89.21.2:8848
 JAVA_OPTS="-Dnacos.host-ip=translator-ws-gateway -Dlogger.appName.enabled=false"
