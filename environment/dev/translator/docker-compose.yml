@@ -49,8 +49,6 @@ services:
     volumes:
       - /etc/localtime:/etc/localtime
       - $HOME/logs/translator/api:/app/logs
-    depends_on:
-      - admin
   auth:
     container_name: translator-auth
     image: registry.cn-shenzhen.aliyuncs.com/yj_space/translator:auth
@@ -63,5 +61,3 @@ services:
     volumes:
       - /etc/localtime:/etc/localtime
       - $HOME/logs/translator/auth:/app/logs
-    depends_on:
-      - admin
