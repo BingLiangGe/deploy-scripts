@@ -1,10 +1,12 @@
-#!/bin/zsh
+#!/bin/bash
 # 区域
 region=${1:-eastasia}
 # 测试文本
 text=${2:-今天约吗？我知道有一家很好玩的密室逃脱}
 # 循环次数
-loop_count=5
+loop_count=100
+# 是否异步
+async=1
 
 declare -A regions=(
   # 东亚
@@ -27,7 +29,8 @@ function getToken() {
 
 function tts() {
     local _token=$1
-    curl -sS -w "微软TTS ==> 总耗时: %{time_total}, DNS解析: %{time_namelookup}, 建立连接: %{time_connect}, 响应码: %{http_code}\n" -X POST \
+    local _count=$2
+    curl -sS -w "$_count 微软TTS ==> 总耗时: %{time_total}, DNS解析: %{time_namelookup}, 建立连接: %{time_connect}, 响应码: %{http_code}\n" -X POST \
         -H "Content-Type: application/ssml+xml" \
         -H "X-Microsoft-OutputFormat: riff-24khz-16bit-mono-pcm" \
         -H "Authorization: Bearer $_token" \
@@ -43,8 +46,12 @@ function tts() {
 echo -e "微软测试脚本, 耗时统计单位为秒\nregion: $region\ntext: $text\n"
 
 token=$(getToken)
-count=0
-while (($count < $loop_count)); do
-  tts $token
+count=1
+while (($count <= $loop_count)); do
+  if [ $async == 1 ]; then
+    tts $token $count &
+  else
+    tts $token $count
+  fi
   ((count++))
 done
