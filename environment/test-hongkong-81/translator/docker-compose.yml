@@ -8,7 +8,9 @@ services:
     container_name: translator-gateway
     image: registry.cn-shenzhen.aliyuncs.com/yj_space/translator:gateway
     restart: always
-    env_file: env/env-gateway
+    env_file:
+      - $HOME/scripts/app.env
+      - env/env-gateway
     ports:
       - 30330:8080
     volumes:
@@ -18,7 +20,9 @@ services:
     container_name: translator-ws-gateway
     image: registry.cn-shenzhen.aliyuncs.com/yj_space/translator:ws-gateway
     restart: always
-    env_file: env/env-ws-gateway
+    env_file:
+      - $HOME/scripts/app.env
+      - env/env-ws-gateway
     #command: tail -f /dev/null
     ports:
       - 30336:30336
@@ -30,7 +34,9 @@ services:
     image: registry.cn-shenzhen.aliyuncs.com/yj_space/translator:admin
     restart: always
     network_mode: host
-    env_file: env/env-admin
+    env_file:
+      - $HOME/scripts/app.env
+      - env/env-admin
     #ports:
     #  - 30341:30341
     volumes:
@@ -40,7 +46,9 @@ services:
     container_name: translator-api
     image: registry.cn-shenzhen.aliyuncs.com/yj_space/translator:api
     restart: always
-    env_file: env/env-api
+    env_file:
+      - $HOME/scripts/app.env
+      - env/env-api
     volumes:
       - /etc/localtime:/etc/localtime
       - $HOME/logs/translator/api:/app/logs
@@ -48,7 +56,9 @@ services:
     container_name: translator-auth
     image: registry.cn-shenzhen.aliyuncs.com/yj_space/translator:auth
     restart: always
-    env_file: env/env-auth
+    env_file:
+      - $HOME/scripts/app.env
+      - env/env-auth
     volumes:
       - /etc/localtime:/etc/localtime
       - $HOME/logs/translator/auth:/app/logs
