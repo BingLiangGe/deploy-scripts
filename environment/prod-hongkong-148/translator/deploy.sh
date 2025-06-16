@@ -31,6 +31,7 @@ for server in "${APP_SERVERS[@]}"; do
 
   ssh -i ../ssh_secret_key.pem root@$server "
     cd $APP_DIR_PATH
+    [ -e $HOME/scripts/app.env ] && source $HOME/scripts/app.env
     docker-compose up --pull always -d $APP_NAME
     docker image prune -f
   "
