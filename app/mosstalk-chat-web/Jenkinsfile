@@ -7,10 +7,18 @@ pipeline {
     }
     parameters {
         gitParameter (
-                name: 'branch', defaultValue: 'master', branchFilter: 'origin/(.*)',
-                type: 'PT_BRANCH_TAG', sortMode: 'ASCENDING_SMART', selectedValue: 'DEFAULT',
-                listSize: '1', quickFilterEnabled: 'true', description: '选择构建分支/TAG',
-                useRepository: 'mosstalk-chat-web'
+            name: 'branch', defaultValue: 'master', branchFilter: 'origin/(.*)',
+            type: 'PT_BRANCH_TAG', sortMode: 'ASCENDING_SMART', selectedValue: 'DEFAULT',
+            listSize: '1', quickFilterEnabled: 'true', description: '选择构建分支/TAG',
+            useRepository: 'mosstalk-chat-web'
+        )
+        choice (
+            name: 'configName', choices: [
+                'test-mosstalk',
+                'test-aigsm',
+                'mosstalk',
+                'aigsm',
+            ], description: '选择构建配置'
         )
         activeChoice (
             name: 'deployNode',
@@ -41,11 +49,11 @@ pipeline {
             }
             steps {
                 unstash 'sourceCode' // 提取源码
-                sh '''
+                sh """
                     export NODE_OPTIONS="--max-old-space-size=4096"
                     npm install --registry=https://registry.npmmirror.com
-                    npm run build
-                  '''
+                    npm run build:$configName
+                  """
                 stash name: 'dist', includes: 'dist/**' // 暂存构建产物
             }
         }
