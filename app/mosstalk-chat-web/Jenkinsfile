@@ -18,7 +18,7 @@ pipeline {
                 'test-aigsm',
                 'mosstalk',
                 'aigsm',
-            ], description: '选择构建配置'
+            ], description: '选择构建配置，对应 npm run build:${configName}'
         )
         activeChoice (
             name: 'deployNode',
