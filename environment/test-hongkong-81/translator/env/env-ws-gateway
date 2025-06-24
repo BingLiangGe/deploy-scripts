@@ -1,11 +1,4 @@
-
-#REMOTE_DEBUG=true
-#SERVER_PORT=30335
-#WEBSOCKET_PORT=30336
-#DUBBO_PROTOCOLS_DUBBO_PORT=30346
-
-SPRING_PROFILES_ACTIVE=test
 NACOS_URL=47.112.130.100:8848
 NACOS_HOST_IP=translator-ws-gateway
-JAVA_OPTS="-Ddubbo.consumer.check=false -Dlogger.appName.enabled=false"
+JAVA_OPTS="-Dnacos.host-ip=translator-ws-gateway -Ddubbo.consumer.check=false"
 JNA_LIBRARY_PATH=./native

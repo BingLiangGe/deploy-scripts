@@ -9,7 +9,9 @@ services:
     image: registry.cn-shenzhen.aliyuncs.com/yj_space/hzh-admin
     restart: always
     network_mode: host
-    env_file: env
+    env_file:
+      - $HOME/scripts/app.env
+      - env
     volumes:
       - /etc/localtime:/etc/localtime
       - $HOME/logs/hzh-admin:/app/logs

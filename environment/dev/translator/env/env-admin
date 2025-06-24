@@ -1,4 +1,1 @@
-
-SPRING_PROFILES_ACTIVE=dev
 SERVER_PORT=30331
-JAVA_OPTS="-Dlogger.appName.enabled=false"

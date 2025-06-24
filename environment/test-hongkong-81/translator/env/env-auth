@@ -1,5 +1,2 @@
-
-SPRING_PROFILES_ACTIVE=test
 NACOS_URL=47.112.130.100:8848
-NACOS_HOST_IP=translator-auth
-JAVA_OPTS="-Dlogger.appName.enabled=false"
+JAVA_OPTS="-Dnacos.host-ip=translator-auth"
