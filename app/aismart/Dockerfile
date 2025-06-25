@@ -10,7 +10,7 @@ ENV NO_HEAP_OPTS="-XX:MaxDirectMemorySize=128m \
 ENV JVM_OPTS="-XX:+UseG1GC -XX:MaxGCPauseMillis=200 -XX:InitiatingHeapOccupancyPercent=60 \
     -XX:+UseContainerSupport -XX:MaxRAMPercentage=75.0 \
     -XX:HeapDumpPath=$LOG_FILE_PATH -XX:+HeapDumpOnOutOfMemoryError \
-    -Xloggc:$LOG_FILE_PATH/gc.log -XX:+PrintGCDetails -XX:+PrintGCDateStamps -XX:+PrintAdaptiveSizePolicy -XX:+PrintTenuringDistribution"
+    -XshowSettings:vm -Xloggc:$LOG_FILE_PATH/gc.log -XX:+PrintGCDetails -XX:+PrintGCDateStamps -XX:+PrintAdaptiveSizePolicy -XX:+PrintTenuringDistribution"
 
 ENV SERVER_PORT=8080
 ENV REMOTE_DEBUG_PORT=5005
