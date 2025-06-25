@@ -1,4 +1,3 @@
-version: "3"
 networks:
   default:
     external: true
@@ -16,6 +15,7 @@ services:
     volumes:
       - /etc/localtime:/etc/localtime
       - $HOME/logs/translator/gateway:/app/logs
+    mem_limit: 1g
   ws-gateway:
     container_name: translator-ws-gateway
     image: registry.cn-shenzhen.aliyuncs.com/yj_space/translator:ws-gateway
@@ -23,12 +23,12 @@ services:
     env_file:
       - $HOME/scripts/app.env
       - env/env-ws-gateway
-    #command: tail -f /dev/null
     ports:
       - 30336:30336
     volumes:
       - /etc/localtime:/etc/localtime
       - $HOME/logs/translator/ws-gateway:/app/logs
+    mem_limit: 2g
   admin:
     container_name: translator-admin
     image: registry.cn-shenzhen.aliyuncs.com/yj_space/translator:admin
@@ -37,11 +37,10 @@ services:
     env_file:
       - $HOME/scripts/app.env
       - env/env-admin
-    #ports:
-    #  - 30341:30341
     volumes:
       - /etc/localtime:/etc/localtime
       - $HOME/logs/translator/admin:/app/logs
+    mem_limit: 1g
   api:
     container_name: translator-api
     image: registry.cn-shenzhen.aliyuncs.com/yj_space/translator:api
@@ -52,6 +51,7 @@ services:
     volumes:
       - /etc/localtime:/etc/localtime
       - $HOME/logs/translator/api:/app/logs
+    mem_limit: 1g
   auth:
     container_name: translator-auth
     image: registry.cn-shenzhen.aliyuncs.com/yj_space/translator:auth
@@ -62,3 +62,4 @@ services:
     volumes:
       - /etc/localtime:/etc/localtime
       - $HOME/logs/translator/auth:/app/logs
+    mem_limit: 1g
