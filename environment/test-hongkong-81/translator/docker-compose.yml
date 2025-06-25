@@ -15,7 +15,7 @@ services:
     volumes:
       - /etc/localtime:/etc/localtime
       - $HOME/logs/translator/gateway:/app/logs
-    mem_limit: 1g
+    mem_limit: 2g
   ws-gateway:
     container_name: translator-ws-gateway
     image: registry.cn-shenzhen.aliyuncs.com/yj_space/translator:ws-gateway
@@ -40,7 +40,7 @@ services:
     volumes:
       - /etc/localtime:/etc/localtime
       - $HOME/logs/translator/admin:/app/logs
-    mem_limit: 1g
+    mem_limit: 2g
   api:
     container_name: translator-api
     image: registry.cn-shenzhen.aliyuncs.com/yj_space/translator:api
@@ -51,7 +51,7 @@ services:
     volumes:
       - /etc/localtime:/etc/localtime
       - $HOME/logs/translator/api:/app/logs
-    mem_limit: 1g
+    mem_limit: 2g
   auth:
     container_name: translator-auth
     image: registry.cn-shenzhen.aliyuncs.com/yj_space/translator:auth
@@ -62,4 +62,4 @@ services:
     volumes:
       - /etc/localtime:/etc/localtime
       - $HOME/logs/translator/auth:/app/logs
-    mem_limit: 1g
+    mem_limit: 2g
