@@ -2,12 +2,14 @@ FROM registry.cn-shenzhen.aliyuncs.com/yj_space/java_runtime
 ARG JAR_NAME
 ENV LOG_FILE_PATH=./logs
 ENV JAVA_OPTS=""
-ENV HEAP_OPTS="-Xms128m -Xmx768m"
-ENV NO_HEAP_OPTS="-XX:MaxDirectMemorySize=128m \
+ENV HEAP_OPTS="-Xms768m -Xmx768m"
+ENV NO_HEAP_OPTS="-XX:MaxDirectMemorySize=64m \
     -XX:MaxMetaspaceSize=256m \
-    -XX:ReservedCodeCacheSize=128m \
-    -Xss512k"
-ENV JVM_OPTS="-XX:+UseG1GC -XX:MaxGCPauseMillis=200 -XX:InitiatingHeapOccupancyPercent=60 \
+    -XX:ReservedCodeCacheSize=64m \
+    -Xss256k"
+ENV JVM_OPTS="-XX:+UseG1GC -XX:MaxGCPauseMillis=200 -XX:InitiatingHeapOccupancyPercent=45 \
+    -XX:MaxTenuringThreshold=4 -XX:+UseStringDeduplication \
+    -XX:+ParallelRefProcEnabled -XX:+AlwaysPreTouch \
     -XX:+UseContainerSupport -XX:MaxRAMPercentage=75.0 \
     -XX:HeapDumpPath=$LOG_FILE_PATH -XX:+HeapDumpOnOutOfMemoryError \
     -XshowSettings:vm -Xloggc:$LOG_FILE_PATH/gc.log -XX:+PrintGCDetails -XX:+PrintGCDateStamps -XX:+PrintAdaptiveSizePolicy -XX:+PrintTenuringDistribution"
