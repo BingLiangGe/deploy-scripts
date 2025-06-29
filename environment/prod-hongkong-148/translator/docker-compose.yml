@@ -28,7 +28,6 @@ services:
     volumes:
       - /etc/localtime:/etc/localtime
       - $HOME/logs/translator/ws-gateway:/app/logs
-    mem_limit: 2g
   admin:
     container_name: translator-admin
     image: registry.cn-shenzhen.aliyuncs.com/yj_space/translator:admin
