@@ -3,7 +3,7 @@ ARG JAR_NAME
 ENV LOG_FILE_PATH=./logs
 ENV JAVA_OPTS=""
 ENV HEAP_OPTS="-Xms768m -Xmx768m"
-ENV NO_HEAP_OPTS="-XX:MaxDirectMemorySize=64m \
+ENV NO_HEAP_OPTS="-XX:MaxDirectMemorySize=512m \
     -XX:MaxMetaspaceSize=256m \
     -XX:ReservedCodeCacheSize=64m \
     -Xss256k"
