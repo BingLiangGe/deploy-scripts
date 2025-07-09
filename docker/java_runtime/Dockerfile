@@ -6,14 +6,19 @@ ENV TZ=Asia/Shanghai \
     LC_ALL=zh_CN.UTF-8 \
     DEBIAN_FRONTEND=noninteractive
 
+COPY libEnDeSDK.so /home/lib/
+#COPY fonts/*.ttf /usr/share/fonts/oppo-sans/
+
 RUN sed -i 's@//.*archive.ubuntu.com@//mirrors.aliyun.com@g' /etc/apt/sources.list.d/ubuntu.sources &&\
     sed -i 's@//security.ubuntu.com@//mirrors.aliyun.com@g' /etc/apt/sources.list.d/ubuntu.sources &&\
     sed -i 's@//ports.ubuntu.com@//mirrors.aliyun.com@g' /etc/apt/sources.list.d/ubuntu.sources &&\
 	apt-get update &&\
     # 安装基础工具
 	apt-get install -y --no-install-recommends iputils-ping \
-    # 安装字体：文泉驿微米黑（矢量字体，清晰度高）、Google开源思源黑体（多语言覆盖广）
-    ttf-wqy-microhei fonts-noto-cjk &&\
+    # 安装字体
+    fonts-noto fonts-noto-cjk &&\
+    # 刷新字体缓存
+    fc-cache -fv &&\
     # 设置语言
     localedef -i zh_CN -c -f UTF-8 -A /usr/share/locale/locale.alias zh_CN.UTF-8 &&\
     locale-gen zh_CN.UTF-8 &&\
@@ -21,5 +26,3 @@ RUN sed -i 's@//.*archive.ubuntu.com@//mirrors.aliyun.com@g' /etc/apt/sources.li
     apt-get autoremove -y &&\
     apt-get clean &&\
     rm -rf /var/lib/apt/lists/*
-
-ADD libEnDeSDK.so /home/lib/libEnDeSDK.so
