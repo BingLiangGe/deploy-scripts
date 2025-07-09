@@ -13,7 +13,7 @@ services:
       - 50000:50000
     environment:
       - TZ=Asia/Shanghai
-      - JAVA_OPTS="-Dhttp.proxyHost=192.168.0.199 -Dhttp.proxyPort=1087 -Dhttps.proxyHost=192.168.0.199 -Dhttps.proxyPort=1087"
+      - JAVA_OPTS="-Dhttp.proxyHost=192.168.0.199 -Dhttp.proxyPort=1087 -Dhttps.proxyHost=192.168.0.199 -Dhttps.proxyPort=1087 -Dhttp.nonProxyHosts=localhost|127.0.0.1|jks.hezehai.com"
     volumes:
       - jenkins_data:/var/jenkins_home
       - ./war/jenkins.war:/usr/share/jenkins/jenkins.war
