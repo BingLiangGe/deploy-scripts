@@ -28,7 +28,7 @@ pipeline {
     }
     agent { label 'master' }
     stages {
-        stage('Checkout and Build') {
+        stage('Checkout SourceCode') {
             steps {
                 git branch: "${branch}", credentialsId: CREDENTIALS_ID, url: GIT_REPO
                 stash name: 'sourceCode', includes: '**' // 暂存源码
