@@ -9,5 +9,5 @@ DEPLOY_PATH=$HOME/nginx/html/aismart/$APP_NAME
 docker pull $IMAGE_NAME
 docker create -t --name $APP_NAME $IMAGE_NAME
 rm -rf $DEPLOY_PATH/*
-docker cp $APP_NAME:/usr/share/nginx/html/dist/. $DEPLOY_PATH
+docker cp $APP_NAME:/usr/share/nginx/html/. $DEPLOY_PATH
 docker rm $APP_NAME && docker rmi $IMAGE_NAME
