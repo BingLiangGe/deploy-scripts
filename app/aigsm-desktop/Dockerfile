@@ -3,9 +3,9 @@ FROM node:18-slim as builder
 ARG CONFIG_NAME
 ENV NODE_OPTIONS="--max-old-space-size=4096"
 
-RUN find /etc/apt/ -name '*.list' -exec sed -i \
-    -e 's|http://deb.debian.org/debian|http://mirrors.aliyun.com/debian|g' \
-    -e 's|http://security.debian.org/debian-security|http://mirrors.aliyun.com/debian-security|g' {} +
+RUN echo "deb http://mirrors.aliyun.com/debian bookworm main contrib non-free" > /etc/apt/sources.list && \
+    echo "deb http://mirrors.aliyun.com/debian bookworm-updates main contrib non-free" >> /etc/apt/sources.list && \
+    echo "deb http://mirrors.aliyun.com/debian-security bookworm-security main contrib non-free" >> /etc/apt/sources.list
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
     build-essential python3 python3-pip libusb-1.0-0-dev \
