@@ -54,7 +54,7 @@ pipeline {
             steps {
                 unstash 'sourceCode' // 提取源码
                 sh """
-                    mvn -pl $module -am clean install -DskipTests
+                    mvn -pl $module -am clean package -DskipTests
                   """
                 stash name: 'build', includes: '**' // 暂存构建产物
             }
