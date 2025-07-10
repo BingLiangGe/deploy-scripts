@@ -3,7 +3,7 @@ volumes:
     external: true
 services:
   jenkins:
-    image: jenkins/jenkins:2.426.3-alpine
+    image: jenkins/jenkins:2.426.3
     container_name: jenkins
     restart: on-failure
     privileged: true
@@ -13,13 +13,13 @@ services:
       - 50000:50000
     environment:
       - TZ=Asia/Shanghai
-      - JAVA_OPTS="-Dhttp.proxyHost=192.168.0.199 -Dhttp.proxyPort=1087 -Dhttps.proxyHost=192.168.0.199 -Dhttps.proxyPort=1087 -Dhttp.nonProxyHosts=localhost|127.0.0.1|jks.hezehai.com"
+      - JENKINS_JAVA_OPTS="-Dhttp.proxyHost=192.168.0.199 -Dhttp.proxyPort=1087 -Dhttps.proxyHost=192.168.0.199 -Dhttps.proxyPort=1087"
     volumes:
       - jenkins_data:/var/jenkins_home
-      - ./war/jenkins.war:/usr/share/jenkins/jenkins.war
-      - /etc/localtime:/etc/localtime
-      - /var/run/docker.sock:/var/run/docker.sock
-      - /usr/bin/docker:/usr/bin/docker
+      #      - ./war/jenkins.war:/usr/share/jenkins/jenkins.war
+      - /etc/localtime:/etc/localtime:ro
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - /usr/bin/docker:/usr/bin/docker:ro
     logging:
       driver: json-file
       options:
