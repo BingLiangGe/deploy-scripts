@@ -42,7 +42,7 @@ pipeline {
         stage('Npm Package') {
             agent {
                 docker {
-                    image 'node:18-alpine'
+                    image 'node:20-alpine'
                     args '-e NODE_OPTIONS="--max-old-space-size=4096"'
                 }
             }
