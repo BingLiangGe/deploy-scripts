@@ -3,8 +3,9 @@ FROM node:18-alpine as builder
 ARG CONFIG_NAME
 ENV NODE_OPTIONS="--max-old-space-size=4096"
 RUN sed -i 's/dl-cdn.alpinelinux.org/mirrors.aliyun.com/g' /etc/apk/repositories && \
-  apk add --no-cache python3 py3-pip py3-setuptools py3-distutils make g++ bash && \
-  ln -sf python3 /usr/bin/python
+  apk add --no-cache python3 py3-pip py3-setuptools make g++ bash && \
+  ln -sf python3 /usr/bin/python && \
+  pip3 install --upgrade pip setuptools wheel
 
 WORKDIR /app
 COPY . .
