@@ -36,28 +36,10 @@ pipeline {
         stage('Checkout Repos') {
             steps {
                 git branch: params.branch, credentialsId: CREDENTIALS_ID, url: GIT_REPO
-                stash name: 'sourceCode', includes: '**' // 暂存源码
-            }
-        }
-        stage('Npm Package') {
-            agent {
-                docker {
-                    image 'node:20-alpine'
-                    args '-e NODE_OPTIONS="--max-old-space-size=4096"'
-                }
-            }
-            steps {
-                unstash 'sourceCode' // 提取源码
-                sh """
-                    npm install --registry=https://registry.npmmirror.com
-                    npm run build:$configName
-                  """
-                stash name: 'dist', includes: 'dist/**' // 暂存构建产物
             }
         }
         stage('Docker Build & Push') {
             steps {
-                unstash 'dist' // 提取构建产物
                 dir("$DEPLOY_SCRIPTS_DIR") {
                    git branch: "master", credentialsId: CREDENTIALS_ID, url: "$DEPLOY_SCRIPTS_REPO"
                 }
@@ -65,7 +47,7 @@ pipeline {
                    def imageName = "${DOCKER_REGISTRY_PATH}/$APP_NAME"
                    def imageTag = sh(script: "git rev-parse --short HEAD", returnStdout: true).trim()
                    docker.withRegistry("https://${DOCKER_REGISTRY}", 'docker-aliyun') {
-                       def image = docker.build("${imageName}:${imageTag}", "-f $DEPLOY_SCRIPTS_DIR/app/$APP_NAME/Dockerfile .")
+                       def image = docker.build("${imageName}:${imageTag}", "--build-arg CONFIG_NAME=$configName -f $DEPLOY_SCRIPTS_DIR/app/$APP_NAME/Dockerfile .")
                        image.push()
                        image.push("latest")
                    }
