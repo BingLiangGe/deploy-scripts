@@ -7,9 +7,8 @@ RUN sed -i 's/dl-cdn.alpinelinux.org/mirrors.aliyun.com/g' /etc/apk/repositories
 
 WORKDIR /app
 COPY . .
-RUN npm run build:${CONFIG_NAME}
-
 RUN npm install --registry=https://registry.npmmirror.com
+RUN npm run build:${CONFIG_NAME}
 
 # 第二阶段：用 nginx 运行构建好的静态资源
 FROM nginx:latest
