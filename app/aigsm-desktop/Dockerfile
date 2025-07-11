@@ -8,7 +8,7 @@ RUN echo "deb http://mirrors.aliyun.com/debian bookworm main contrib non-free" >
     echo "deb http://mirrors.aliyun.com/debian-security bookworm-security main contrib non-free" >> /etc/apt/sources.list
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
-    build-essential python3 python3-pip libusb-1.0-0-dev \
+    build-essential python3 python3-pip libusb-1.0-0-dev libudev-dev \
     && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app
