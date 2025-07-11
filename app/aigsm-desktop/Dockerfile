@@ -2,6 +2,10 @@
 FROM node:18-slim as builder
 ARG CONFIG_NAME
 ENV NODE_OPTIONS="--max-old-space-size=4096"
+ENV npm_config_registry=https://registry.npmmirror.com \
+    npm_config_disturl=https://npmmirror.com/mirrors/node \
+    npm_config_runtime=node \
+    npm_config_build_from_source=true
 
 RUN echo "deb http://mirrors.aliyun.com/debian bookworm main contrib non-free" > /etc/apt/sources.list && \
     echo "deb http://mirrors.aliyun.com/debian bookworm-updates main contrib non-free" >> /etc/apt/sources.list && \
@@ -13,7 +17,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 
 WORKDIR /app
 COPY . .
-RUN npm install --registry=https://registry.npmmirror.com
+RUN npm install
 RUN npm run build:$CONFIG_NAME
 
 # 第二阶段：用 nginx 运行构建好的静态资源
