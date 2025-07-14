@@ -12,6 +12,6 @@ services:
       - $HOME/scripts/app.env
       - env
     volumes:
-      - /etc/localtime:/etc/localtime
+      - /etc/localtime:/etc/localtime:ro
       - $HOME/logs/aismart:/app/logs
     mem_limit: 2g

@@ -13,7 +13,7 @@ services:
     ports:
       - 30330:8080
     volumes:
-      - /etc/localtime:/etc/localtime
+      - /etc/localtime:/etc/localtime:ro
       - $HOME/logs/translator/gateway:/app/logs
     mem_limit: 2g
   ws-gateway:
@@ -26,7 +26,7 @@ services:
     ports:
       - 30336:30336
     volumes:
-      - /etc/localtime:/etc/localtime
+      - /etc/localtime:/etc/localtime:ro
       - $HOME/logs/translator/ws-gateway:/app/logs
     mem_limit: 2g
   admin:
@@ -38,7 +38,7 @@ services:
       - $HOME/scripts/app.env
       - env/env-admin
     volumes:
-      - /etc/localtime:/etc/localtime
+      - /etc/localtime:/etc/localtime:ro
       - $HOME/logs/translator/admin:/app/logs
     mem_limit: 2g
   api:
@@ -49,7 +49,7 @@ services:
       - $HOME/scripts/app.env
       - env/env-api
     volumes:
-      - /etc/localtime:/etc/localtime
+      - /etc/localtime:/etc/localtime:ro
       - $HOME/logs/translator/api:/app/logs
     mem_limit: 2g
   auth:
@@ -60,6 +60,6 @@ services:
       - $HOME/scripts/app.env
       - env/env-auth
     volumes:
-      - /etc/localtime:/etc/localtime
+      - /etc/localtime:/etc/localtime:ro
       - $HOME/logs/translator/auth:/app/logs
     mem_limit: 2g
