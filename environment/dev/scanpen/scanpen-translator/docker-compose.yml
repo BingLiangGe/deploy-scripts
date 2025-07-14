@@ -59,7 +59,7 @@ services:
     mem_limit: 2g
   scanpen-translator-netdisc:
     container_name: scanpen-translator-netdisc
-    image: registry.cn-shenzhen.aliyuncs.com/yj_space/translator:netdisc
+    image: registry.cn-shenzhen.aliyuncs.com/yj_space/scanpen-translator:netdisc
     restart: always
     env_file:
       - env/env-netdisc
