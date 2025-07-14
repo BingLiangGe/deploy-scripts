@@ -4,7 +4,7 @@ networks:
     name: app
 services:
   scanpen-biz-gateway:
-    image: registry.cn-shenzhen.aliyuncs.com/yj_space/scanpen-biz:fanyi-gateway
+    image: registry.cn-shenzhen.aliyuncs.com/yj_space/scanpen-biz:gateway
     container_name: scanpen-biz-gateway
     restart: always
     ports:
@@ -16,7 +16,7 @@ services:
       - SPRING_PROFILES_ACTIVE=dev
       - JAVA_OPTS=-DHOST_IP=192.168.0.199 -Xmx256m -Xms256m -XX:MaxMetaspaceSize=128m
   scanpen-biz-scanpen:
-    image: registry.cn-shenzhen.aliyuncs.com/yj_space/scanpen-biz:modules-scanpen
+    image: registry.cn-shenzhen.aliyuncs.com/yj_space/scanpen-biz:scanpen
     container_name: scanpen-biz-scanpen
     restart: always
     ports:
@@ -28,7 +28,7 @@ services:
       - SPRING_PROFILES_ACTIVE=dev
       - JAVA_OPTS=-DHOST_IP=192.168.0.199 -Xmx512m -Xms512m -XX:MaxMetaspaceSize=256m
   scanpen-biz-websocket:
-    image: registry.cn-shenzhen.aliyuncs.com/yj_space/scanpen-biz:modules-websocket
+    image: registry.cn-shenzhen.aliyuncs.com/yj_space/scanpen-biz:websocket
     container_name: scanpen-biz-websocket
     restart: always
     ports:
