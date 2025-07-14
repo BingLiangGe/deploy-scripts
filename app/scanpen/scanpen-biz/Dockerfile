@@ -13,7 +13,7 @@ WORKDIR /app
 ADD $JAR_NAME .
 
 CMD exec java $JVM_OPTS $JAVA_OPTS \
-    -Djava.awt.headless=true
+    -Djava.awt.headless=true \
     -Dfile.encoding=UTF-8 -Dsun.jnu.encoding=UTF-8 \
     -Djava.security.egd=file:/dev/./urandom \
     -jar $(find . -name "*.jar" | head -n 1) \
