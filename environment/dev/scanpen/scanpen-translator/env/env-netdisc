@@ -1,2 +1,2 @@
 SPRING_PROFILES_ACTIVE=dev
-JAVA_OPTS="-DHOST_IP=translator-netdisc"
+JAVA_OPTS="-DHOST_IP=scanpen-translator-netdisc"
