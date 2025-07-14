@@ -38,13 +38,13 @@ pipeline {
             agent {
                 docker {
                     image 'maven:3-amazoncorretto-8-alpine'
-                    args '-v $HOME/.m2:/root/.m2 -v $HOME/.m2/settings-docker.xml:/root/.m2/settings-docker.xml -v $HOME/.m2/settings-docker.xml:/usr/share/maven/ref/settings-docker.xml'
+                    args '-v $HOME/.m2:/root/.m2'
                 }
             }
             steps {
                 unstash 'sourceCode' // 提取源码
                 sh """
-                    mvn -pl $module -am clean package -DskipTests
+                    mvn -pl $module -am clean package -DskipTests -s ~/.m2/settings-docker.xml
                   """
                 stash name: 'build', includes: '**' // 暂存构建产物
             }
