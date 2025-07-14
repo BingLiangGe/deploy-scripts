@@ -21,7 +21,7 @@ pipeline {
                 $class: 'ScriptlerScript',
                 scriptlerScriptId: 'RUN_NODE.groovy',
                 parameters: [
-                  [name:'excludeNodes', value: '']
+                  [name:'excludes', value: 'prod-hongkong-148']
                 ]
             ]
         )
