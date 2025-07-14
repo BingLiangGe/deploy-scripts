@@ -2,7 +2,7 @@ FROM openjdk:8-jre
 ARG JAR_NAME
 ENV TZ Asia/Shanghai
 ENV SERVER_PORT=8080
-ENV LOG_FILE_PATH=./logs
+ENV LOG_FILE_PATH=/app/logs
 ENV JVM_OPTS="-XX:+HeapDumpOnOutOfMemoryError -XX:HeapDumpPath=$LOG_FILE_PATH"
 
 RUN ln -snf /usr/share/zoneinfo/$TZ /etc/localtime && echo $TZ > /etc/timezone
