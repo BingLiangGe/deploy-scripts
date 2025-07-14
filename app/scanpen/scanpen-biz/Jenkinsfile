@@ -71,7 +71,7 @@ pipeline {
                             "--build-arg JAR_NAME=${jarName}.jar -f $DEPLOY_SCRIPTS_DIR/app/$APP_NAME/Dockerfile ${module}/target"
                         )
                         image.push()
-                        image.push("${moduleName}")
+                        image.push("${env.moduleName}")
                     }
                     sh "docker rmi -f ${imageName} ${imageName}-${imageTag}"
                 }
