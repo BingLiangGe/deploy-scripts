@@ -17,7 +17,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 
 WORKDIR /app
 COPY . .
-RUN npm install
+RUN npm install --loglevel verbose
 RUN npm run build:$CONFIG_NAME
 
 # 第二阶段：用 nginx 运行构建好的静态资源
