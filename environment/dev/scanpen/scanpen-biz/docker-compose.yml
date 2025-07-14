@@ -11,7 +11,7 @@ services:
       - 30200:8080
     volumes:
       - /etc/localtime:/etc/localtime:ro
-      - $HOME/logs/scanpen/scanpen-biz/fanyi-gateway:/app/logs/scanpen/fanyi-gateway
+      - $HOME/logs/scanpen/scanpen-biz/fanyi-gateway:/app/logs
     environment:
       - SPRING_PROFILES_ACTIVE=dev
       - JAVA_OPTS=-DHOST_IP=192.168.0.199 -Xmx256m -Xms256m -XX:MaxMetaspaceSize=128m
@@ -23,7 +23,7 @@ services:
       - 30201:8080
     volumes:
       - /etc/localtime:/etc/localtime:ro
-      - $HOME/logs/scanpen/scanpen-biz/fanyi-scanpen:/app/logs/scanpen/fanyi-scanpen
+      - $HOME/logs/scanpen/scanpen-biz/fanyi-scanpen:/app/logs
     environment:
       - SPRING_PROFILES_ACTIVE=dev
       - JAVA_OPTS=-DHOST_IP=192.168.0.199 -Xmx512m -Xms512m -XX:MaxMetaspaceSize=256m
@@ -36,7 +36,7 @@ services:
       - 30229:30229
     volumes:
       - /etc/localtime:/etc/localtime:ro
-      - $HOME/logs/scanpen/scanpen-biz/fanyi-websocket:/app/logs/scanpen/fanyi-websocket
+      - $HOME/logs/scanpen/scanpen-biz/fanyi-websocket:/app/logs
     environment:
       - SPRING_PROFILES_ACTIVE=dev
       - JAVA_OPTS=-DHOST_IP=192.168.0.199 -Xmx256m -Xms256m -XX:MaxMetaspaceSize=128m
