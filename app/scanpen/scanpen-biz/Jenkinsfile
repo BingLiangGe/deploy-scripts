@@ -65,7 +65,7 @@ pipeline {
                     docker.withRegistry("https://$DOCKER_REGISTRY", "docker-aliyun") {
                         def image = docker.build(
                             "${imageName}-${imageTag}",
-                            "--build-arg JAR_NAME=${moduleName}.jar -f $DEPLOY_SCRIPTS_DIR/app/$APP_NAME/Dockerfile ${module}/target"
+                            "--build-arg JAR_NAME=${moduleName}.jar -f $DEPLOY_SCRIPTS_DIR/app/scanpen/$APP_NAME/Dockerfile ${module}/target"
                         )
                         image.push()
                         image.push("${env.moduleName}")
