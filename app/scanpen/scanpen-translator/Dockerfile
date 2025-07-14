@@ -2,7 +2,7 @@ FROM registry.cn-shenzhen.aliyuncs.com/yj_space/java_runtime
 ARG JAR_NAME
 ENV LOG_FILE_PATH=./logs
 ENV JAVA_OPTS=""
-ENV HEAP_OPTS="-Xms768m -Xmx768m"
+ENV HEAP_OPTS="-Xms256m -Xmx256m"
 ENV NO_HEAP_OPTS="-XX:MaxDirectMemorySize=64m \
     -XX:MaxMetaspaceSize=256m \
     -XX:ReservedCodeCacheSize=64m \
