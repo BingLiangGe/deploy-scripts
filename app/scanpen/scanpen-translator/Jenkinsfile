@@ -1,0 +1,98 @@
+pipeline {
+    environment {
+        CREDENTIALS_ID = "${GIT_CREDENTIALS_ID}"
+        DEPLOY_SCRIPTS_DIR = "deploy-scripts"
+        APP_NAME = 'scanpen/scanpen-translator'
+        GIT_REPO = 'git@codeup.aliyun.com:hzh/backend/yunji-translator-master.git'
+    }
+    parameters {
+        choice (
+            name: 'module', choices: [
+                'translator-admin',
+                'translator-api',
+                'translator-auth',
+                'translator-netdisc',
+                'translator-gateway',
+                'translator-ws-gateway',
+            ], description: '选择构建模块'
+        )
+        activeChoice (
+            name: 'deployNode',
+            description: '选择部署环境',
+            choiceType: 'PT_SINGLE_SELECT',
+            script: [
+                $class: 'ScriptlerScript',
+                scriptlerScriptId: 'RUN_NODE.groovy'
+            ]
+        )
+    }
+    agent { label 'master' }
+    stages {
+        stage('Checkout SourceCode') {
+            steps {
+                git branch: "master_bak", credentialsId: CREDENTIALS_ID, url: GIT_REPO
+                stash name: 'sourceCode', includes: '**' // 暂存源码
+            }
+        }
+        stage('Maven Package') {
+            agent {
+                docker {
+                    image 'maven:3-amazoncorretto-8-alpine'
+                    args '-v $HOME/.m2:/root/.m2'
+                }
+            }
+            steps {
+                unstash 'sourceCode' // 提取源码
+                sh """
+                    mvn -pl $module -am clean package -DskipTests -s ~/.m2/settings-docker.xml
+                  """
+                stash name: 'build', includes: '**' // 暂存构建产物
+            }
+        }
+        stage('Docker Build & Push') {
+            steps {
+                unstash 'build' // 提取构建产物
+                dir("$DEPLOY_SCRIPTS_DIR") {
+                    git branch: "master", credentialsId: CREDENTIALS_ID, url: "$DEPLOY_SCRIPTS_REPO"
+                }
+                script {
+                    env.shortModuleName = sh(script: "echo ${module} | sed 's/^translator-//'", returnStdout: true).trim()
+                    def imageTag = sh(script: "git rev-parse --short HEAD", returnStdout: true).trim()
+                    def imageName = "$DOCKER_REGISTRY_PATH/scanpen-translator:${shortModuleName}"
+                    docker.withRegistry("https://$DOCKER_REGISTRY", "docker-aliyun") {
+                        def image = docker.build(
+                            "${imageName}-${imageTag}",
+                            "--build-arg JAR_NAME=${module}.jar -f $DEPLOY_SCRIPTS_DIR/app/$APP_NAME/Dockerfile ${module}/target"
+                        )
+                        image.push()
+                        image.push("${env.shortModuleName}")
+                    }
+                    sh "docker rmi -f ${imageName} ${imageName}-${imageTag}"
+                }
+            }
+        }
+        stage('Execute Remote Commands') {
+            agent { label "${deployNode}" }
+            steps {
+                dir("environment/$deployNode/$APP_NAME") {
+                    sh """
+                        # 此变量必须，不然sh命令执行完后会kill掉进程
+                        JENKINS_NODE_COOKIE=dontKillMe
+                        bash ./deploy.sh $deployNode $shortModuleName
+                    """
+                    sh "docker image prune -f"
+                }
+            }
+        }
+    }
+
+    post {
+        success {
+            echo 'success'
+        }
+
+        failure {
+            echo 'failed'
+        }
+    }
+}
