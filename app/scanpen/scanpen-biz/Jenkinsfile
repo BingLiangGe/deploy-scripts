@@ -2,7 +2,7 @@ pipeline {
     environment {
         CREDENTIALS_ID = "${GIT_CREDENTIALS_ID}"
         DEPLOY_SCRIPTS_DIR = "deploy-scripts"
-        APP_NAME = 'scanpen-biz'
+        APP_NAME = 'scanpen/scanpen-biz'
         GIT_REPO = 'git@codeup.aliyun.com:hzh/backend/yunji-scanpen-master.git'
     }
     parameters {
@@ -59,13 +59,15 @@ pipeline {
                     git branch: "master", credentialsId: CREDENTIALS_ID, url: "$DEPLOY_SCRIPTS_REPO"
                 }
                 script {
+                    sh "cp $DEPLOY_SCRIPTS_DIR/app/$APP_NAME/libEnDeSDK.so ${module}/target"
+
                     env.moduleName = sh(script: """echo ${module} | sed -E 's|^fanyi-modules/||'""", returnStdout: true).trim()
                     def imageTag = sh(script: "git rev-parse --short HEAD", returnStdout: true).trim()
-                    def imageName = "$DOCKER_REGISTRY_PATH/$APP_NAME:${moduleName}"
+                    def imageName = "$DOCKER_REGISTRY_PATH/scanpen-biz:${moduleName}"
                     docker.withRegistry("https://$DOCKER_REGISTRY", "docker-aliyun") {
                         def image = docker.build(
                             "${imageName}-${imageTag}",
-                            "--build-arg JAR_NAME=${moduleName}.jar -f $DEPLOY_SCRIPTS_DIR/app/scanpen/$APP_NAME/Dockerfile ${module}/target"
+                            "--build-arg JAR_NAME=${moduleName}.jar -f $DEPLOY_SCRIPTS_DIR/app/$APP_NAME/Dockerfile ${module}/target"
                         )
                         image.push()
                         image.push("${env.moduleName}")
@@ -77,7 +79,7 @@ pipeline {
         stage('Execute Remote Commands') {
             agent { label "${deployNode}" }
             steps {
-                dir("environment/$deployNode/scanpen/$APP_NAME") {
+                dir("environment/$deployNode/$APP_NAME") {
                     sh """
                         # 此变量必须，不然sh命令执行完后会kill掉进程
                         JENKINS_NODE_COOKIE=dontKillMe
