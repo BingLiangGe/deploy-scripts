@@ -61,7 +61,7 @@ pipeline {
                 script {
                     sh "cp $DEPLOY_SCRIPTS_DIR/app/$APP_NAME/libEnDeSDK.so ${module}/target"
 
-                    env.moduleName = sh(script: """echo ${module} | sed -E 's|^fanyi-modules/||'""", returnStdout: true).trim()
+                    env.moduleName = sh(script: """echo ${module} | sed -E 's/^fanyi-//' | awk -F'/' '{print \$NF}'""", returnStdout: true).trim()
                     def imageTag = sh(script: "git rev-parse --short HEAD", returnStdout: true).trim()
                     def imageName = "$DOCKER_REGISTRY_PATH/scanpen-biz:${moduleName}"
                     docker.withRegistry("https://$DOCKER_REGISTRY", "docker-aliyun") {
