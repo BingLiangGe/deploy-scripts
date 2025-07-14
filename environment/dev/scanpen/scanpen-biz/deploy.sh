@@ -3,7 +3,7 @@ set -e
 
 DEPLOY_NODE=$1
 APP_NAME=$2
-APP_DIR_NAME=scanpen-biz
+APP_DIR_NAME=scanpen/scanpen-biz
 APP_DIR_PATH=$HOME/app/$APP_DIR_NAME
 
 [ -d $APP_DIR_PATH ] || mkdir -p $APP_DIR_PATH
