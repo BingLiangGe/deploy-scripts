@@ -59,7 +59,7 @@ pipeline {
                     git branch: "master", credentialsId: CREDENTIALS_ID, url: "$DEPLOY_SCRIPTS_REPO"
                 }
                 script {
-                    env.moduleName = sh(script: "echo ${module} | sed -E 's/^fanyi-modules\///'", returnStdout: true).trim()
+                    env.moduleName = sh(script: "echo ${module} | sed -E 's/^fanyi-modules\////'", returnStdout: true).trim()
                     def imageTag = sh(script: "git rev-parse --short HEAD", returnStdout: true).trim()
                     def imageName = "$DOCKER_REGISTRY_PATH/$APP_NAME:${moduleName}"
                     docker.withRegistry("https://$DOCKER_REGISTRY", "docker-aliyun") {
