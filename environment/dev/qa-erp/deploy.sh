@@ -1,0 +1,15 @@
+#!/bin/bash
+set -e
+
+DEPLOY_NODE=$1
+APP_NAME=$2
+APP_DIR_NAME=qa-erp
+APP_DIR_PATH=$HOME/app/$APP_DIR_NAME
+
+[ -d $APP_DIR_PATH ] || mkdir -p $APP_DIR_PATH
+rm -rf $APP_DIR_PATH/*
+cp -r * $APP_DIR_PATH
+rm -rf $APP_DIR_PATH/deploy.sh
+
+cd $APP_DIR_PATH
+docker-compose up --pull always -d qa-erp-$APP_NAME
