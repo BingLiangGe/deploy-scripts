@@ -47,20 +47,19 @@ pipeline {
         stage('Docker Build & Push') {
             steps {
                 unstash 'build' // 提取构建产物
-                dir("$DEPLOY_SCRIPTS_DIR") {
-                    script {
-                        def imageTag = sh(script: "git rev-parse --short HEAD", returnStdout: true).trim()
-                        def imageName = "$DOCKER_REGISTRY_PATH/mosstalk-biz"
-                        docker.withRegistry("https://$DOCKER_REGISTRY", "docker-aliyun") {
-                            def image = docker.build(
-                                "${imageName}:${imageTag}",
-                                "--build-arg JAR_NAME=${module}.jar -f $DEPLOY_SCRIPTS_DIR/app/$APP_NAME/Dockerfile ${module}/target"
-                            )
-                            image.push()
-                            image.push("latest")
-                        }
-                        sh "docker rmi -f ${imageName} ${imageName}:${imageTag}"
+                script {
+                    def imageName = "$DOCKER_REGISTRY_PATH/mosstalk-biz"
+                    def imageTag = sh(script: "git rev-parse --short HEAD", returnStdout: true).trim()
+                    def jarFile = sh(script: "find ${module}/target -name *.jar | head -n 1", returnStdout: true).trim()
+                    docker.withRegistry("https://$DOCKER_REGISTRY", "docker-aliyun") {
+                        def image = docker.build(
+                            "${imageName}:${imageTag}",
+                            "--build-arg JAR_NAME=${jarFile} -f app/$APP_NAME/Dockerfile ${module}/target"
+                        )
+                        image.push()
+                        image.push("latest")
                     }
+                    sh "docker rmi -f ${imageName} ${imageName}:${imageTag}"
                 }
             }
         }
