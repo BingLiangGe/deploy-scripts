@@ -1,7 +1,6 @@
 pipeline {
     environment {
         CREDENTIALS_ID = "${GIT_CREDENTIALS_ID}"
-        DEPLOY_SCRIPTS_DIR = "deploy-scripts"
         APP_NAME = 'hzh-admin'
         GIT_REPO = 'git@codeup.aliyun.com:hzh/backend/hzh-admin.git'
     }
@@ -28,13 +27,7 @@ pipeline {
     }
     agent { label 'master' }
     stages {
-        stage('Checkout SourceCode') {
-            steps {
-                git branch: "${branch}", credentialsId: CREDENTIALS_ID, url: GIT_REPO
-                stash name: 'sourceCode', includes: '**' // 暂存源码
-            }
-        }
-        stage('Maven Package') {
+        stage('Checkout & Maven Package') {
             agent {
                 docker {
                     image 'maven:3-amazoncorretto-8-alpine'
@@ -42,26 +35,27 @@ pipeline {
                 }
             }
             steps {
-                unstash 'sourceCode' // 提取源码
+                // Checkout
+                git branch: "${branch}", credentialsId: CREDENTIALS_ID, url: GIT_REPO
+                // Maven Package
                 sh """
                     mvn -pl $module -am clean package -DskipTests -s ~/.m2/settings-docker.xml
-                  """
-                stash name: 'build', includes: '**' // 暂存构建产物
+                """
+                stash name: 'build', includes: "${module}/target/*.jar" // 暂存构建产物
             }
         }
         stage('Docker Build & Push') {
             steps {
                 unstash 'build' // 提取构建产物
-                dir("$DEPLOY_SCRIPTS_DIR") {
-                    git branch: "master", credentialsId: CREDENTIALS_ID, url: "$DEPLOY_SCRIPTS_REPO"
-                }
                 script {
+                    def buildDir = "${module}/target"
                     def imageTag = sh(script: "git rev-parse --short HEAD", returnStdout: true).trim()
                     def imageName = "$DOCKER_REGISTRY_PATH/$APP_NAME"
+                    def jarFile = sh(script: "find ${buildDir} -name *.jar | head -n 1 | xargs basename", returnStdout: true).trim()
                     docker.withRegistry("https://$DOCKER_REGISTRY", "docker-aliyun") {
                         def image = docker.build(
                             "${imageName}:${imageTag}",
-                            "--build-arg JAR_NAME=${module}.jar -f $DEPLOY_SCRIPTS_DIR/app/$APP_NAME/Dockerfile ${module}/target"
+                            "--build-arg JAR_NAME=${jarFile} -f app/$APP_NAME/Dockerfile ${buildDir}"
                         )
                         image.push()
                         image.push("latest")
