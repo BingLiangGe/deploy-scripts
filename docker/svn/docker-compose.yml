@@ -1,0 +1,11 @@
+services:
+  svn-server:
+    image: elleflorio/svn-server
+    container_name: svn-server
+    ports:
+      - 3690:3690
+      - 3080:80
+      - 3443:443
+    volumes:
+      - /volume1/svn/data:/home/svn
+      - /volume1/svn/svn_config:/etc/subversion

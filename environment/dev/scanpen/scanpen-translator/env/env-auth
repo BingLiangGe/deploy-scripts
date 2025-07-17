@@ -1,2 +1,3 @@
 SPRING_PROFILES_ACTIVE=dev
 JAVA_OPTS="-DHOST_IP=scanpen-translator-auth"
+HEAP_OPTS="-Xmx256m -Xms256m"
