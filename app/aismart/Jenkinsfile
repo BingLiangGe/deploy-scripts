@@ -45,20 +45,19 @@ pipeline {
         stage('Docker Build & Push') {
             steps {
                 dir("$DEPLOY_SCRIPTS_DIR") {
-                    git branch: "master", credentialsId: CREDENTIALS_ID, url: "$DEPLOY_SCRIPTS_REPO"
-                }
-                script {
-                    def imageTag = sh(script: "git rev-parse --short HEAD", returnStdout: true).trim()
-                    def imageName = "$DOCKER_REGISTRY_PATH/mosstalk-biz"
-                    docker.withRegistry("https://$DOCKER_REGISTRY", "docker-aliyun") {
-                        def image = docker.build(
-                            "${imageName}:${imageTag}",
-                            "--build-arg JAR_NAME=${module}.jar -f $DEPLOY_SCRIPTS_DIR/app/$APP_NAME/Dockerfile ${module}/target"
-                        )
-                        image.push()
-                        image.push("latest")
+                    script {
+                        def imageTag = sh(script: "git rev-parse --short HEAD", returnStdout: true).trim()
+                        def imageName = "$DOCKER_REGISTRY_PATH/mosstalk-biz"
+                        docker.withRegistry("https://$DOCKER_REGISTRY", "docker-aliyun") {
+                            def image = docker.build(
+                                "${imageName}:${imageTag}",
+                                "--build-arg JAR_NAME=${module}.jar -f $DEPLOY_SCRIPTS_DIR/app/$APP_NAME/Dockerfile ${module}/target"
+                            )
+                            image.push()
+                            image.push("latest")
+                        }
+                        sh "docker rmi -f ${imageName} ${imageName}:${imageTag}"
                     }
-                    sh "docker rmi -f ${imageName} ${imageName}:${imageTag}"
                 }
             }
         }
