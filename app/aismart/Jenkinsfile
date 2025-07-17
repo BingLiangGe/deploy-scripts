@@ -27,7 +27,7 @@ pipeline {
     stages {
         stage('Checkout SourceCode') {
             steps {
-                git branch: "${branch}", credentialsId: CREDENTIALS_ID, url: GIT_REPO
+                git branch: "${branch}", credentialsId: CREDENTIALS_ID, url: GIT_REPO, dir: "yj-aispeak-scanpen"
 //                 stash name: 'sourceCode', includes: '**' // 暂存源码
             }
         }
