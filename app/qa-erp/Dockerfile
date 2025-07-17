@@ -7,10 +7,8 @@ ENV JVM_OPTS="-XX:+HeapDumpOnOutOfMemoryError -XX:HeapDumpPath=$LOG_FILE_PATH"
 
 RUN ln -snf /usr/share/zoneinfo/$TZ /etc/localtime && echo $TZ > /etc/timezone
 
-RUN mkdir /app
 WORKDIR /app
-
-ADD $JAR_NAME .
+COPY $JAR_NAME .
 
 CMD exec java $JVM_OPTS $JAVA_OPTS \
     -Dlogger.appName.enabled=false \

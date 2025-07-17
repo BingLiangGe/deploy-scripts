@@ -15,10 +15,9 @@ ENV JVM_OPTS="-XX:+UseG1GC -XX:MaxGCPauseMillis=200 -XX:InitiatingHeapOccupancyP
 ENV SERVER_PORT=8080
 ENV REMOTE_DEBUG_PORT=5005
 
-RUN mkdir /app
 WORKDIR /app
+COPY $JAR_NAME .
 
-ADD $JAR_NAME .
 CMD if [ "$REMOTE_DEBUG" == "true" ]; then \
         JVM_OPTS="-agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=$REMOTE_DEBUG_PORT $JVM_OPTS"; \
     fi;\

@@ -2,24 +2,24 @@ FROM registry.cn-shenzhen.aliyuncs.com/yj_space/java_runtime
 ARG JAR_NAME
 ENV LOG_FILE_PATH=./logs
 ENV JAVA_OPTS=""
-ENV HEAP_OPTS="-Xms768m -Xmx768m"
-ENV NO_HEAP_OPTS="-XX:MaxDirectMemorySize=64m \
+ENV HEAP_OPTS="-Xms512m -Xmx512m"
+ENV NO_HEAP_OPTS="-XX:MaxDirectMemorySize=512m \
     -XX:MaxMetaspaceSize=256m \
-    -XX:ReservedCodeCacheSize=64m \
-    -Xss256k"
+    -XX:ReservedCodeCacheSize=128m \
+    -Xss512k"
 ENV JVM_OPTS="-XX:+UseG1GC -XX:MaxGCPauseMillis=200 -XX:InitiatingHeapOccupancyPercent=45 \
     -XX:MaxTenuringThreshold=4 -XX:+UseStringDeduplication \
     -XX:+ParallelRefProcEnabled -XX:+AlwaysPreTouch \
-    -XX:+UseContainerSupport -XX:MaxRAMPercentage=75.0 \
+    -XX:+UseContainerSupport \
     -XX:HeapDumpPath=$LOG_FILE_PATH -XX:+HeapDumpOnOutOfMemoryError \
     -XshowSettings:vm -Xloggc:$LOG_FILE_PATH/gc.log -XX:+PrintGCDetails -XX:+PrintGCDateStamps -XX:+PrintAdaptiveSizePolicy -XX:+PrintTenuringDistribution"
 
 ENV SERVER_PORT=8080
 ENV REMOTE_DEBUG_PORT=5005
 
-COPY $JAR_NAME /app/
-
 WORKDIR /app
+COPY $JAR_NAME .
+
 CMD if [ "$REMOTE_DEBUG" == "true" ]; then \
         JVM_OPTS="-agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=$REMOTE_DEBUG_PORT $JVM_OPTS"; \
     fi;\
