@@ -17,7 +17,7 @@ ENV JVM_OPTS="-XX:+UseG1GC -XX:MaxGCPauseMillis=200 -XX:InitiatingHeapOccupancyP
 ENV SERVER_PORT=8080
 ENV REMOTE_DEBUG_PORT=5005
 
-COPY $JAR_NAME /app
+COPY $JAR_NAME /app/
 
 WORKDIR /app
 CMD if [ "$REMOTE_DEBUG" == "true" ]; then \
