@@ -50,7 +50,7 @@ pipeline {
                 script {
                     def imageName = "$DOCKER_REGISTRY_PATH/mosstalk-biz"
                     def imageTag = sh(script: "git rev-parse --short HEAD", returnStdout: true).trim()
-                    def jarFile = sh(script: "find ${module}/target -name *.jar | head -n 1", returnStdout: true).trim()
+                    def jarFile = sh(script: "find ${module}/target -name *.jar | head -n 1 | xargs basename", returnStdout: true).trim()
                     docker.withRegistry("https://$DOCKER_REGISTRY", "docker-aliyun") {
                         def image = docker.build(
                             "${imageName}:${imageTag}",
