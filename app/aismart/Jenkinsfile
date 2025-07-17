@@ -33,15 +33,13 @@ pipeline {
                 }
             }
             steps {
-                dir('sourceCode') {
-                    // Checkout
-                    git branch: "${branch}", credentialsId: CREDENTIALS_ID, url: GIT_REPO
+                // Checkout
+                git branch: "${branch}", credentialsId: CREDENTIALS_ID, url: GIT_REPO
 
-                    // Maven Package
-                    sh """
-                        mvn -pl $module -am clean package -DskipTests -s ~/.m2/settings-docker.xml
-                    """
-                }
+                // Maven Package
+                sh """
+                    mvn -pl $module -am clean package -DskipTests -s ~/.m2/settings-docker.xml
+                """
             }
         }
         stage('Docker Build & Push') {
