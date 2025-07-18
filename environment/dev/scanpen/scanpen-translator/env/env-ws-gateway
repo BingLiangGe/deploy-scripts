@@ -1,4 +1,3 @@
-HEAP_OPTS="-Xms512m -Xmx512m"
 SPRING_PROFILES_ACTIVE=dev
 JAVA_OPTS="-DHOST_IP=scanpen-translator-ws-gateway"
 HEAP_OPTS="-Xmx512m -Xms512m"
