@@ -11,7 +11,7 @@ APP_DIR_PATH=$HOME/app/$APP_DIR_NAME
 chmod 600 $IDENTITY_FILE
 
 ssh -i $IDENTITY_FILE root@$SERVER "
-    [ ! -d $APP_DIR_PATH ] || mkdir -p $APP_DIR_PATH
+    [ -d $APP_DIR_PATH ] || mkdir -p $APP_DIR_PATH
     find $APP_DIR_PATH -mindepth 1 -exec rm -rf {} +
 "
 scp -i $IDENTITY_FILE * root@$SERVER:$APP_DIR_PATH

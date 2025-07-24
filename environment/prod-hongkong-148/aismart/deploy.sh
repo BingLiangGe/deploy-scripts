@@ -9,7 +9,7 @@ APP_SERVER=192.168.0.43
 chmod 600 ../ssh_secret_key.pem
 
 ssh -i ../ssh_secret_key.pem root@$APP_SERVER "
-    [ ! -d $APP_DIR_PATH ] || mkdir -p $APP_DIR_PATH
+    [ -d $APP_DIR_PATH ] || mkdir -p $APP_DIR_PATH
     find $APP_DIR_PATH -mindepth 1 -exec rm -rf {} +
   "
 

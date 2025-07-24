@@ -20,7 +20,7 @@ for server in "${APP_SERVERS[@]}"; do
   fi
 
   ssh -i ../ssh_secret_key.pem root@$server "
-    [ ! -d $APP_DIR_PATH ] || mkdir -p $APP_DIR_PATH
+    [ -d $APP_DIR_PATH ] || mkdir -p $APP_DIR_PATH
     find $APP_DIR_PATH -mindepth 1 -exec rm -rf {} +
   "
 
