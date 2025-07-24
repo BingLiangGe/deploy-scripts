@@ -12,7 +12,7 @@ chmod 600 $IDENTITY_FILE
 
 ssh -i $IDENTITY_FILE root@$SERVER "
     [ ! -d $APP_DIR_PATH ] || mkdir -p $APP_DIR_PATH
-    rm -rf $APP_DIR_PATH/*
+    rm -rf $APP_DIR_PATH/* || true
 "
 scp -i $IDENTITY_FILE * $APP_DIR_PATH
 

@@ -10,7 +10,7 @@ chmod 600 ../ssh_secret_key.pem
 
 ssh -i ../ssh_secret_key.pem root@$APP_SERVER "
     [ ! -d $APP_DIR_PATH ] || mkdir -p $APP_DIR_PATH
-    rm -rf $APP_DIR_PATH/*
+    rm -rf $APP_DIR_PATH/* || true
   "
 
 scp -i ../ssh_secret_key.pem -r \

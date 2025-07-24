@@ -7,7 +7,7 @@ APP_DIR_NAME=scanpen/scanpen-translator
 APP_DIR_PATH=$HOME/app/$APP_DIR_NAME
 
 [ ! -d $APP_DIR_PATH ] || mkdir -p $APP_DIR_PATH
-rm -rf $APP_DIR_PATH/*
+rm -rf $APP_DIR_PATH/* || true
 cp -r * $APP_DIR_PATH
 rm -rf $APP_DIR_PATH/deploy.sh
 
