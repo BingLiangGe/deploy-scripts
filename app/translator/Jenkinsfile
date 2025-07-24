@@ -2,7 +2,7 @@ pipeline {
     environment {
         CREDENTIALS_ID = "${GIT_CREDENTIALS_ID}"
         APP_NAME = 'translator'
-        GIT_REPO = 'https://codeup.aliyun.com:hzh/backend/yunji-translator-master.git'
+        GIT_REPO = 'https://codeup.aliyun.com/hzh/backend/yunji-translator-master.git'
     }
     parameters {
         gitParameter (

@@ -2,7 +2,7 @@ pipeline {
     environment {
         CREDENTIALS_ID = "${GIT_CREDENTIALS_ID}"
         APP_NAME = 'hzh-admin-web'
-        GIT_REPO = 'https://codeup.aliyun.com:hzh/web/hzh-admin-web.git'
+        GIT_REPO = 'https://codeup.aliyun.com/hzh/web/hzh-admin-web.git'
     }
     parameters {
         gitParameter (

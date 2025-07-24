@@ -2,7 +2,7 @@ pipeline {
     environment {
         CREDENTIALS_ID = "${GIT_CREDENTIALS_ID}"
         APP_NAME = 'qa-erp'
-        GIT_REPO = 'https://codeup.aliyun.com:hzh/backend/yunji-qaerp-master.git'
+        GIT_REPO = 'https://codeup.aliyun.com/hzh/backend/yunji-qaerp-master.git'
     }
     parameters {
         gitParameter (

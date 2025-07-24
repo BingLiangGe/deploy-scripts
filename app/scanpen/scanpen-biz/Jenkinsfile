@@ -2,7 +2,7 @@ pipeline {
     environment {
         CREDENTIALS_ID = "${GIT_CREDENTIALS_ID}"
         APP_NAME = 'scanpen/scanpen-biz'
-        GIT_REPO = 'https://codeup.aliyun.com:hzh/backend/yunji-scanpen-master.git'
+        GIT_REPO = 'https://codeup.aliyun.com/hzh/backend/yunji-scanpen-master.git'
     }
     parameters {
         gitParameter (
