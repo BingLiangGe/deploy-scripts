@@ -3,18 +3,6 @@ networks:
     external: true
     name: app
 services:
-  qa-erp-gateway:
-    image: registry.cn-shenzhen.aliyuncs.com/yj_space/qa-erp:gateway
-    container_name: qa-erp-gateway
-    restart: always
-    ports:
-      - 30300:8080
-    volumes:
-      - /etc/localtime:/etc/localtime:ro
-      - $HOME/logs/qa-erp/gateway:/app/logs
-    environment:
-      - SPRING_PROFILES_ACTIVE=dev
-      - JAVA_OPTS=-Xmx256m -Xms256m -XX:MaxMetaspaceSize=128m
   qa-erp-admin:
     image: registry.cn-shenzhen.aliyuncs.com/yj_space/qa-erp:admin
     container_name: qa-erp-admin
@@ -25,17 +13,5 @@ services:
       - /etc/localtime:/etc/localtime:ro
       - $HOME/logs/qa-erp/admin:/app/logs
     environment:
-      - SPRING_PROFILES_ACTIVE=dev
+      - SPRING_PROFILES_ACTIVE=prod
       - JAVA_OPTS=-Xmx512m -Xms512m -XX:MaxMetaspaceSize=256m
-  qa-erp-app:
-    image: registry.cn-shenzhen.aliyuncs.com/yj_space/qa-erp:app
-    container_name: qa-erp-app
-    restart: always
-    ports:
-      - 30302:8080
-    volumes:
-      - /etc/localtime:/etc/localtime:ro
-      - $HOME/logs/qa-erp/app:/app/logs
-    environment:
-      - SPRING_PROFILES_ACTIVE=dev
-      - JAVA_OPTS=-Xmx256m -Xms256m -XX:MaxMetaspaceSize=128m

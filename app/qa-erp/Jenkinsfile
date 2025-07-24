@@ -13,9 +13,7 @@ pipeline {
         )
         choice (
             name: 'module', choices: [
-                'yj-erp-admin',
-                'yj-erp-app',
-                'yj-erp-gateway'
+                'yj-erp-admin'
             ], description: '选择构建模块'
         )
         activeChoice (
@@ -24,7 +22,10 @@ pipeline {
             choiceType: 'PT_SINGLE_SELECT',
             script: [
                 $class: 'ScriptlerScript',
-                scriptlerScriptId: 'RUN_NODE.groovy'
+                scriptlerScriptId: 'RUN_NODE.groovy',
+                parameters: [
+                  [name:'includes', value: 'dev,prod-hongkong-31']
+                ]
             ]
         )
     }

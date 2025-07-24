@@ -1,0 +1,17 @@
+networks:
+  default:
+    external: true
+    name: app
+services:
+  qa-erp-admin:
+    image: registry.cn-shenzhen.aliyuncs.com/yj_space/qa-erp:admin
+    container_name: qa-erp-admin
+    restart: always
+    ports:
+      - 30301:8080
+    volumes:
+      - /etc/localtime:/etc/localtime:ro
+      - $HOME/logs/qa-erp/admin:/app/logs
+    environment:
+      - SPRING_PROFILES_ACTIVE=prod
+      - JAVA_OPTS=-Xmx512m -Xms512m -XX:MaxMetaspaceSize=256m
