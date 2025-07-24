@@ -14,10 +14,14 @@ ssh -i $IDENTITY_FILE root@$SERVER "
     [ -d $APP_DIR_PATH ] || mkdir -p $APP_DIR_PATH
     find $APP_DIR_PATH -mindepth 1 -exec rm -rf {} +
 "
-scp -i $IDENTITY_FILE * root@$SERVER:$APP_DIR_PATH
+
+scp -i $IDENTITY_FILE -r \
+  env \
+  docker-compose.yml \
+  root@$SERVER:$APP_DIR_PATH
 
 ssh -i $IDENTITY_FILE root@$SERVER "
     cd $APP_DIR_PATH
-    rm -f deploy.sh
     docker-compose up --pull always -d scanpen-translator-$APP_NAME
+    docker image prune -f
 "
