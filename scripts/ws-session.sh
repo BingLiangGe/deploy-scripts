@@ -1,0 +1,51 @@
+#!/bin/bash
+
+if ! [ -x "$(command -v jq)" ]; then
+  sudo apt-get install -y jq
+fi
+
+show_menu() {
+    echo "请选择一个选项："
+    echo "1) 查询指定在线设备"
+    echo "2) 查询全部在线设备"
+    echo "3) 查询指定在线缓存"
+    echo "4) 查询全部在线缓存"
+    echo "5) 清理指定在线缓存"
+    echo "6) 清理全部在线缓存"
+    echo "q) 退出"
+    read -p "请输入你的选择: " choice
+
+    case "$choice" in
+        1)
+            read -p "请输入设备号）: " tag
+            docker exec -it translator-ws-gateway curl -s localhost:8080/test/session?tag=$tag | jq .
+            ;;
+        2)
+            docker exec -it translator-ws-gateway curl -s localhost:8080/test/session | jq .
+            ;;
+        3)
+            read -p "请输入设备号）: " tag
+            docker exec -it translator-ws-gateway curl -s localhost:8080/test/onlineCache?tag=$tag | jq .
+            ;;
+        4)
+            docker exec -it translator-ws-gateway curl -s localhost:8080/test/onlineCache | jq .
+            ;;
+        5)
+            read -p "请输入设备号）: " tag
+            docker exec -it translator-ws-gateway curl -s localhost:8080/test/onlineCache?tag=$tag&delete=true
+            ;;
+        6)
+            docker exec -it translator-ws-gateway curl -s localhost:8080/test/onlineCache?delete=true
+            ;;
+        q|Q)
+            echo "已退出。"
+            exit 0
+            ;;
+        *)
+            echo "无效输入，请重试。"
+            show_main_menu
+            ;;
+    esac
+}
+
+show_menu

@@ -13,10 +13,10 @@ services:
     environment:
       - MONGODB_ROOT_USER=admin
       - MONGODB_ROOT_PASSWORD=123456
-      - MONGODB_DATABASE=translation
+      #- MONGODB_DATABASE=translation
       - MONGODB_EXTRA_FLAGS=--wiredTigerCacheSizeGB=2
 
 # docker exec -it mongo bash
 # mongo -u admin -p 123456
 # use translation
-# db.createUser({user: "admin", pwd: "bILsZ2pE90xk", roles : [{role: "readWrite", db: "translation"}]});
+# db.createUser({user: "admin", pwd: "zwdgKIOGUnMM", roles : [{role: "readWrite", db: "translation"}, {role: "readWrite", db: "scanpen_translation"}]});

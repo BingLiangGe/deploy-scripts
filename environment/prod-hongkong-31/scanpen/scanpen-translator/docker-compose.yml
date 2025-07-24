@@ -1,0 +1,69 @@
+networks:
+  default:
+    external: true
+    name: app
+services:
+  scanpen-translator-gateway:
+    container_name: scanpen-translator-gateway
+    image: registry.cn-shenzhen.aliyuncs.com/yj_space/scanpen-translator:gateway
+    restart: always
+    env_file:
+      - env/env-gateway
+    ports:
+      - 30430:8080
+    volumes:
+      - /etc/localtime:/etc/localtime:ro
+      - $HOME/logs/scanpen/scanpen-translator/gateway:/app/logs
+    mem_limit: 2g
+  scanpen-translator-ws-gateway:
+    container_name: scanpen-translator-ws-gateway
+    image: registry.cn-shenzhen.aliyuncs.com/yj_space/scanpen-translator:ws-gateway
+    restart: always
+    env_file:
+      - env/env-ws-gateway
+    ports:
+      - 30436:30336
+    volumes:
+      - /etc/localtime:/etc/localtime:ro
+      - $HOME/logs/scanpen/scanpen-translator/ws-gateway:/app/logs
+    mem_limit: 2g
+  scanpen-translator-admin:
+    container_name: scanpen-translator-admin
+    image: registry.cn-shenzhen.aliyuncs.com/yj_space/scanpen-translator:admin
+    restart: always
+    env_file:
+      - env/env-admin
+    volumes:
+      - /etc/localtime:/etc/localtime:ro
+      - $HOME/logs/scanpen/scanpen-translator/admin:/app/logs
+    mem_limit: 2g
+  scanpen-translator-api:
+    container_name: scanpen-translator-api
+    image: registry.cn-shenzhen.aliyuncs.com/yj_space/scanpen-translator:api
+    restart: always
+    env_file:
+      - env/env-api
+    volumes:
+      - /etc/localtime:/etc/localtime:ro
+      - $HOME/logs/scanpen/scanpen-translator/api:/app/logs
+    mem_limit: 2g
+  scanpen-translator-auth:
+    container_name: scanpen-translator-auth
+    image: registry.cn-shenzhen.aliyuncs.com/yj_space/scanpen-translator:auth
+    restart: always
+    env_file:
+      - env/env-auth
+    volumes:
+      - /etc/localtime:/etc/localtime:ro
+      - $HOME/logs/scanpen/scanpen-translator/auth:/app/logs
+    mem_limit: 2g
+  scanpen-translator-netdisc:
+    container_name: scanpen-translator-netdisc
+    image: registry.cn-shenzhen.aliyuncs.com/yj_space/scanpen-translator:netdisc
+    restart: always
+    env_file:
+      - env/env-netdisc
+    volumes:
+      - /etc/localtime:/etc/localtime:ro
+      - $HOME/logs/scanpen/scanpen-translator/netdisc:/app/logs
+    mem_limit: 2g

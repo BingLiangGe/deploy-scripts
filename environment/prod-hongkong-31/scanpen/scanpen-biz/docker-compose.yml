@@ -1,0 +1,42 @@
+networks:
+  default:
+    external: true
+    name: app
+services:
+  scanpen-biz-gateway:
+    image: registry.cn-shenzhen.aliyuncs.com/yj_space/scanpen-biz:gateway
+    container_name: scanpen-biz-gateway
+    restart: always
+    ports:
+      - 30200:8080
+    volumes:
+      - /etc/localtime:/etc/localtime:ro
+      - $HOME/logs/scanpen/scanpen-biz/fanyi-gateway:/app/logs
+    environment:
+      - SPRING_PROFILES_ACTIVE=dev
+      - JAVA_OPTS=-Xmx256m -Xms256m -XX:MaxMetaspaceSize=128m
+  scanpen-biz-scanpen:
+    image: registry.cn-shenzhen.aliyuncs.com/yj_space/scanpen-biz:scanpen
+    container_name: scanpen-biz-scanpen
+    restart: always
+    ports:
+      - 30201:8080
+    volumes:
+      - /etc/localtime:/etc/localtime:ro
+      - $HOME/logs/scanpen/scanpen-biz/fanyi-scanpen:/app/logs
+    environment:
+      - SPRING_PROFILES_ACTIVE=dev
+      - JAVA_OPTS=-Xmx512m -Xms512m -XX:MaxMetaspaceSize=256m
+  scanpen-biz-websocket:
+    image: registry.cn-shenzhen.aliyuncs.com/yj_space/scanpen-biz:websocket
+    container_name: scanpen-biz-websocket
+    restart: always
+    ports:
+      - 30202:8080
+      - 30229:30229
+    volumes:
+      - /etc/localtime:/etc/localtime:ro
+      - $HOME/logs/scanpen/scanpen-biz/fanyi-websocket:/app/logs
+    environment:
+      - SPRING_PROFILES_ACTIVE=dev
+      - JAVA_OPTS=-Xmx256m -Xms256m -XX:MaxMetaspaceSize=128m

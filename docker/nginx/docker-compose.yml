@@ -1,0 +1,18 @@
+services:
+  nginx:
+    container_name: nginx
+    image: bitnami/openresty:latest
+    restart: always
+    user: root
+    network_mode: host
+    volumes:
+      - /etc/localtime:/etc/localtime
+      - ./html:/app
+      - ./nginx.conf:/opt/bitnami/openresty/nginx/conf/nginx.conf
+      - ./conf.d:/etc/nginx/conf.d
+      - ./ssl:/ssl
+      - ./logs:/var/log/nginx
+    environment:
+      - TZ=Asia/Shanghai
+      - OPENRESTY_DAEMON_USER=root
+      - OPENRESTY_DAEMON_GROUP=root
