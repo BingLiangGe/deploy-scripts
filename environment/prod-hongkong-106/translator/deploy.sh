@@ -7,7 +7,7 @@ APP_DIR_NAME=translator
 APP_DIR_PATH=$HOME/app/$APP_DIR_NAME
 
 # 部署主服务器 prod-hongkong-106
-[ -d $APP_DIR_PATH ] || mkdir -p $APP_DIR_PATH
+[ ! -d $APP_DIR_PATH ] || mkdir -p $APP_DIR_PATH
 rm -rf $APP_DIR_PATH/*
 cp -r \
 env \
