@@ -13,7 +13,7 @@ services:
       - /etc/localtime:/etc/localtime:ro
       - $HOME/logs/scanpen/scanpen-biz/fanyi-gateway:/app/logs
     environment:
-      - SPRING_PROFILES_ACTIVE=dev
+      - SPRING_PROFILES_ACTIVE=prod
       - JAVA_OPTS=-Xmx256m -Xms256m -XX:MaxMetaspaceSize=128m
   scanpen-biz-scanpen:
     image: registry.cn-shenzhen.aliyuncs.com/yj_space/scanpen-biz:scanpen
@@ -25,7 +25,7 @@ services:
       - /etc/localtime:/etc/localtime:ro
       - $HOME/logs/scanpen/scanpen-biz/fanyi-scanpen:/app/logs
     environment:
-      - SPRING_PROFILES_ACTIVE=dev
+      - SPRING_PROFILES_ACTIVE=prod
       - JAVA_OPTS=-Xmx512m -Xms512m -XX:MaxMetaspaceSize=256m
   scanpen-biz-websocket:
     image: registry.cn-shenzhen.aliyuncs.com/yj_space/scanpen-biz:websocket
@@ -38,5 +38,5 @@ services:
       - /etc/localtime:/etc/localtime:ro
       - $HOME/logs/scanpen/scanpen-biz/fanyi-websocket:/app/logs
     environment:
-      - SPRING_PROFILES_ACTIVE=dev
+      - SPRING_PROFILES_ACTIVE=prod
       - JAVA_OPTS=-Xmx256m -Xms256m -XX:MaxMetaspaceSize=128m
