@@ -13,5 +13,5 @@ services:
       - /etc/localtime:/etc/localtime:ro
       - $HOME/logs/qa-erp/admin:/app/logs
     environment:
-      - SPRING_PROFILES_ACTIVE=prod
+      - SPRING_PROFILES_ACTIVE=dev
       - JAVA_OPTS=-Xmx512m -Xms512m -XX:MaxMetaspaceSize=256m
