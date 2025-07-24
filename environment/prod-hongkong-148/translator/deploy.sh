@@ -19,7 +19,7 @@ for server in "${APP_SERVERS[@]}"; do
     sleep 30
   fi
 
-  ssh -i ../ssh_secret_key.pem root@$server "
+  ssh -i ../ssh_secret_key.pem root@$server bash -c "
     [ ! -d $APP_DIR_PATH ] || mkdir -p $APP_DIR_PATH
     rm -rf $APP_DIR_PATH/* || true
   "
@@ -29,7 +29,7 @@ for server in "${APP_SERVERS[@]}"; do
   docker-compose.yml \
   root@$server:$APP_DIR_PATH
 
-  ssh -i ../ssh_secret_key.pem root@$server "
+  ssh -i ../ssh_secret_key.pem root@$server bash -c "
     cd $APP_DIR_PATH
     docker-compose up --pull always -d $APP_NAME
     docker image prune -f
