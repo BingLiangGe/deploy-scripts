@@ -25,6 +25,7 @@ pipeline {
                 parameters: [
                   [name:'includes', value: 'dev,prod-hongkong-31']
                 ]
+            ]
         )
     }
     agent { label 'master' }
