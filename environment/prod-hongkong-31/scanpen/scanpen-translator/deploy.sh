@@ -10,14 +10,14 @@ APP_DIR_PATH=$HOME/app/$APP_DIR_NAME
 
 chmod 600 $IDENTITY_FILE
 
-ssh -i $IDENTITY_FILE root@$SERVER bash -c "
+ssh -i $IDENTITY_FILE root@$SERVER "bash -c '
     [ ! -d $APP_DIR_PATH ] || mkdir -p $APP_DIR_PATH
     rm -rf $APP_DIR_PATH/* || true
-"
+'"
 scp -i $IDENTITY_FILE * $APP_DIR_PATH
 
-ssh -i $IDENTITY_FILE root@$SERVER bash -c "
+ssh -i $IDENTITY_FILE root@$SERVER "bash -c '
     cd $APP_DIR_PATH
     rm -f deploy.sh
     docker-compose up --pull always -d scanpen-translator-$APP_NAME
-"
+'"
