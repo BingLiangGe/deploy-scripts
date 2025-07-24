@@ -2,7 +2,7 @@ pipeline {
     environment {
         CREDENTIALS_ID = "${GIT_CREDENTIALS_ID}"
         APP_NAME = 'mosstalk-admin-web'
-        GIT_REPO = 'git@codeup.aliyun.com:hzh/web/mosstalk-admin-web.git'
+        GIT_REPO = 'https://codeup.aliyun.com:hzh/web/mosstalk-admin-web.git'
     }
     parameters {
         gitParameter (
