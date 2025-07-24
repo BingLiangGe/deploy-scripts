@@ -8,6 +8,8 @@ APP_NAME=$2
 APP_DIR_NAME=scanpen/scanpen-translator
 APP_DIR_PATH=$HOME/app/$APP_DIR_NAME
 
+chmod 600 $IDENTITY_FILE
+
 ssh -i $IDENTITY_FILE root@$SERVER "
     [ -d $APP_DIR_PATH ] || mkdir -p $APP_DIR_PATH
     rm -rf $APP_DIR_PATH/*
