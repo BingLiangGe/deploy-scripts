@@ -1,15 +1,21 @@
 #!/bin/bash
 set -e
 
+SERVER=192.168.0.30
+IDENTITY_FILE=../../ssh_secret_key.pem
 DEPLOY_NODE=$1
 APP_NAME=$2
 APP_DIR_NAME=scanpen/scanpen-translator
 APP_DIR_PATH=$HOME/app/$APP_DIR_NAME
 
-[ -d $APP_DIR_PATH ] || mkdir -p $APP_DIR_PATH
-rm -rf $APP_DIR_PATH/*
-cp -r * $APP_DIR_PATH
-rm -rf $APP_DIR_PATH/deploy.sh
+ssh -i $IDENTITY_FILE root@$SERVER "
+    [ -d $APP_DIR_PATH ] || mkdir -p $APP_DIR_PATH
+    rm -rf $APP_DIR_PATH/*
+"
+scp -i $IDENTITY_FILE * $APP_DIR_PATH
 
-cd $APP_DIR_PATH
-docker-compose up --pull always -d scanpen-translator-$APP_NAME
+ssh -i $IDENTITY_FILE root@$SERVER "
+    cd $APP_DIR_PATH
+    rm -f deploy.sh
+    docker-compose up --pull always -d scanpen-translator-$APP_NAME
+"
