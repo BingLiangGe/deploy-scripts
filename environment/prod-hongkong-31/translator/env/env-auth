@@ -1,0 +1,2 @@
+NACOS_URL=192.168.0.31:8848
+JAVA_OPTS="-Dnacos.host-ip=translator-auth"
