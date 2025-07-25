@@ -32,7 +32,9 @@ if [ "$APP_NAME" == "ws-gateway" ]; then
 
   [ -d $APP_DIR_PATH ] || mkdir -p $APP_DIR_PATH
   find $APP_DIR_PATH -mindepth 1 -exec rm -rf {} +
-  cp -r env/env-ws-gateway docker-compose.yml $APP_DIR_PATH
+  mkdir -p $APP_DIR_PATH/env
+  cp env/env-ws-gateway $APP_DIR_PATH/env
+  cp docker-compose.yml $APP_DIR_PATH
 
   cd $APP_DIR_PATH
   docker-compose up --pull always -d $APP_NAME
