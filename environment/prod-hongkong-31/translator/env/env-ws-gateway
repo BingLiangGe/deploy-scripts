@@ -1,2 +1,5 @@
 NACOS_URL=192.168.0.31:8848
 JAVA_OPTS="-Dnacos.host-ip=translator-ws-gateway"
+HEAP_OPTS="-Xmx512m -Xms128m"
+NO_HEAP_OPTS="-XX:MaxDirectMemorySize=128m -XX:MaxMetaspaceSize=128m -XX:ReservedCodeCacheSize=128m -Xss256k"
+JVM_OPTS="-XX:MaxGCPauseMillis=100 -XX:InitiatingHeapOccupancyPercent=30 -XX:MaxTenuringThreshold=2"
