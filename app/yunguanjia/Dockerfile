@@ -1,4 +1,4 @@
-FROM openjdk:8-jdk-alpine
+FROM openjdk:8-jre
 ARG JAR_NAME
 ENV TZ Asia/Shanghai
 ENV SERVER_PORT=8080
