@@ -1,0 +1,30 @@
+networks:
+  default:
+    external: true
+    name: app
+services:
+  translation-manager-admin:
+    container_name: translation-manager-admin
+    image: registry.cn-shenzhen.aliyuncs.com/yj_space/translation-manager:admin
+    restart: always
+    env_file:
+      - $HOME/scripts/app.env
+      - env/env-admin
+    ports:
+      - 30330:8080
+    volumes:
+      - /etc/localtime:/etc/localtime:ro
+      - $HOME/logs/translation-manager/admin:/app/logs
+    mem_limit: 2g
+  translation-manager-app:
+    container_name: translation-manager-app
+    image: registry.cn-shenzhen.aliyuncs.com/yj_space/translation-manager:app
+    restart: always
+    env_file:
+      - $HOME/scripts/app.env
+      - env/env-app
+    ports:
+      - 30336:30336
+    volumes:
+      - /etc/localtime:/etc/localtime:ro
+      - $HOME/logs/translation-manager/app:/app/logs
