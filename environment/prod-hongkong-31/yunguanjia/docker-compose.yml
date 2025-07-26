@@ -12,7 +12,6 @@ services:
     volumes:
       - /etc/localtime:/etc/localtime:ro
       - $HOME/logs/yunguanjia/eureka:/app/logs
-    mem_limit: 2g
   yunguanjia-config:
     container_name: yunguanjia-config
     image: registry.cn-shenzhen.aliyuncs.com/yj_space/yunguanjia:config
@@ -22,7 +21,6 @@ services:
     volumes:
       - /etc/localtime:/etc/localtime:ro
       - $HOME/logs/yunguanjia/config:/app/logs
-    mem_limit: 2g
   yunguanjia-admin:
     container_name: yunguanjia-admin
     image: registry.cn-shenzhen.aliyuncs.com/yj_space/yunguanjia:admin
@@ -34,7 +32,6 @@ services:
     volumes:
       - /etc/localtime:/etc/localtime:ro
       - $HOME/logs/yunguanjia/admin:/app/logs
-    mem_limit: 2g
   yunguanjia-device-biz:
     container_name: yunguanjia-device-biz
     image: registry.cn-shenzhen.aliyuncs.com/yj_space/yunguanjia:device-biz
@@ -46,7 +43,6 @@ services:
     volumes:
       - /etc/localtime:/etc/localtime:ro
       - $HOME/logs/yunguanjia/device-biz:/app/logs
-    mem_limit: 2g
   yunguanjia-multimedia-biz:
     container_name: yunguanjia-multimedia-biz
     image: registry.cn-shenzhen.aliyuncs.com/yj_space/yunguanjia:multimedia-biz
@@ -56,7 +52,6 @@ services:
     volumes:
       - /etc/localtime:/etc/localtime:ro
       - $HOME/logs/yunguanjia/multimedia-biz:/app/logs
-    mem_limit: 2g
   yunguanjia-region-biz:
     container_name: yunguanjia-region-biz
     image: registry.cn-shenzhen.aliyuncs.com/yj_space/yunguanjia:region-biz
@@ -68,7 +63,6 @@ services:
     volumes:
       - /etc/localtime:/etc/localtime:ro
       - $HOME/logs/yunguanjia/region-biz:/app/logs
-    mem_limit: 2g
   yunguanjia-system-biz:
     container_name: yunguanjia-system-biz
     image: registry.cn-shenzhen.aliyuncs.com/yj_space/yunguanjia:system-biz
@@ -78,7 +72,6 @@ services:
     volumes:
       - /etc/localtime:/etc/localtime:ro
       - $HOME/logs/yunguanjia/system-biz:/app/logs
-    mem_limit: 2g
   yunguanjia-trans-biz:
     container_name: yunguanjia-trans-biz
     image: registry.cn-shenzhen.aliyuncs.com/yj_space/yunguanjia:trans-biz
@@ -90,7 +83,6 @@ services:
     volumes:
       - /etc/localtime:/etc/localtime:ro
       - $HOME/logs/yunguanjia/trans-biz:/app/logs
-    mem_limit: 2g
   yunguanjia-user-biz:
     container_name: yunguanjia-user-biz
     image: registry.cn-shenzhen.aliyuncs.com/yj_space/yunguanjia:user-biz
@@ -100,4 +92,3 @@ services:
     volumes:
       - /etc/localtime:/etc/localtime:ro
       - $HOME/logs/yunguanjia/user-biz:/app/logs
-    mem_limit: 2g
