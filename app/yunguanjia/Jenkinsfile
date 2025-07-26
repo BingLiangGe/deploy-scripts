@@ -62,7 +62,7 @@ pipeline {
                 script {
                     def buildDir = "${module}/target"
 
-                    env.moduleName = sh(script: """echo ${module} | sed -E 's/^(acheng-|acheng-service\//)//'""", returnStdout: true).trim()
+                    env.moduleName = sh(script: """echo ${module} | sed -E 's#^(acheng-|acheng-service/)##'""", returnStdout: true).trim()
                     def imageTag = sh(script: "git rev-parse --short HEAD", returnStdout: true).trim()
                     def imageName = "$DOCKER_REGISTRY_PATH/scanpen-biz:${moduleName}"
                     def jarFile = sh(script: "find ${buildDir} -name *.jar | head -n 1 | xargs basename", returnStdout: true).trim()
