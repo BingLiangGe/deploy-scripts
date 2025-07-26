@@ -14,7 +14,6 @@ services:
     volumes:
       - /etc/localtime:/etc/localtime:ro
       - $HOME/logs/translation-manager/admin:/app/logs
-    mem_limit: 2g
   translation-manager-app:
     container_name: translation-manager-app
     image: registry.cn-shenzhen.aliyuncs.com/yj_space/translation-manager:app

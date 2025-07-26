@@ -5,9 +5,9 @@ ENV LOG_OUTPUT=file \
     JAVA_OPTS="" \
     CMD_ARGS=""
 
-ENV HEAP_OPTS="-Xms256m -Xmx256m"
+ENV HEAP_OPTS="-Xmx256m -Xms128m"
 ENV NO_HEAP_OPTS="-XX:MaxDirectMemorySize=128m \
-    -XX:MaxMetaspaceSize=256m \
+    -XX:MaxMetaspaceSize=128m \
     -XX:ReservedCodeCacheSize=128m \
     -Xss256k"
 ENV JVM_OPTS="-XX:MaxGCPauseMillis=200 -XX:InitiatingHeapOccupancyPercent=45 -XX:MaxTenuringThreshold=4"

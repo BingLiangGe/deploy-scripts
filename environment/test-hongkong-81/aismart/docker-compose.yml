@@ -14,4 +14,3 @@ services:
     volumes:
       - /etc/localtime:/etc/localtime:ro
       - $HOME/logs/aismart:/app/logs
-    mem_limit: 2g
