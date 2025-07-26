@@ -8,7 +8,6 @@ services:
     image: registry.cn-shenzhen.aliyuncs.com/yj_space/translation-manager:admin
     restart: always
     env_file:
-      - $HOME/scripts/app.env
       - env/env-admin
     ports:
       - 30330:8080
@@ -21,7 +20,6 @@ services:
     image: registry.cn-shenzhen.aliyuncs.com/yj_space/translation-manager:app
     restart: always
     env_file:
-      - $HOME/scripts/app.env
       - env/env-app
     ports:
       - 30336:30336

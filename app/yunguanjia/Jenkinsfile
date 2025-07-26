@@ -1,0 +1,105 @@
+pipeline {
+    environment {
+        CREDENTIALS_ID = "${GIT_CREDENTIALS_ID}"
+        APP_NAME = 'yunji-trans-master'
+        GIT_REPO = 'https://codeup.aliyun.com/hzh/backend/yunji-trans-master.git'
+    }
+    parameters {
+        gitParameter (
+                name: 'branch', defaultValue: 'master', branchFilter: 'origin/(.*)',
+                type: 'PT_BRANCH_TAG', sortMode: 'ASCENDING_SMART', selectedValue: 'DEFAULT',
+                listSize: '1', quickFilterEnabled: 'true', description: '选择构建分支/TAG',
+                useRepository: "$APP_NAME"
+        )
+        choice (
+            name: 'module', choices: [
+                'acheng-admin',
+                'acheng-eureka',
+                'acheng-config',
+                'acheng-service/device-biz',
+                'acheng-service/multimedia-biz',
+                'acheng-service/region-biz',
+                'acheng-service/system-biz',
+                'acheng-service/trans-biz',
+                'acheng-service/user-biz',
+            ], description: '选择构建模块'
+        )
+        activeChoice (
+            name: 'deployNode',
+            description: '选择部署环境',
+            choiceType: 'PT_SINGLE_SELECT',
+            script: [
+                $class: 'ScriptlerScript',
+                scriptlerScriptId: 'RUN_NODE.groovy',
+                parameters: [
+                  [name:'includes', value: 'dev,prod-hongkong-31']
+                ]
+            ]
+        )
+    }
+    agent { label 'master' }
+    stages {
+        stage('Checkout & Maven Package') {
+            agent {
+                docker {
+                    image 'maven:3-amazoncorretto-8-alpine'
+                    args '-v $HOME/.m2:/root/.m2'
+                }
+            }
+            steps {
+                // Checkout
+                git branch: "${branch}", credentialsId: CREDENTIALS_ID, url: GIT_REPO
+                // Maven Package
+                sh """
+                    mvn -pl $module -am clean package -DskipTests -s ~/.m2/settings-docker.xml
+                """
+                stash name: 'build', includes: "${module}/target/*.jar" // 暂存构建产物
+            }
+        }
+        stage('Docker Build & Push') {
+            steps {
+                unstash 'build' // 提取构建产物
+                script {
+                    def buildDir = "${module}/target"
+
+                    env.moduleName = sh(script: """echo ${module} | sed -E 's/^(acheng-|acheng-service/||)//'""", returnStdout: true).trim()
+                    def imageTag = sh(script: "git rev-parse --short HEAD", returnStdout: true).trim()
+                    def imageName = "$DOCKER_REGISTRY_PATH/scanpen-biz:${moduleName}"
+                    def jarFile = sh(script: "find ${buildDir} -name *.jar | head -n 1 | xargs basename", returnStdout: true).trim()
+                    docker.withRegistry("https://$DOCKER_REGISTRY", "docker-aliyun") {
+                        def image = docker.build(
+                            "${imageName}-${imageTag}",
+                            "--build-arg JAR_NAME=${jarFile} -f app/$APP_NAME/Dockerfile ${buildDir}"
+                        )
+                        image.push()
+                        image.push("${moduleName}")
+                    }
+                    sh "docker rmi -f ${imageName} ${imageName}-${imageTag}"
+                }
+            }
+        }
+        stage('Execute Remote Commands') {
+            agent { label "${deployNode}" }
+            steps {
+                dir("environment/$deployNode/$APP_NAME") {
+                    sh """
+                        # 此变量必须，不然sh命令执行完后会kill掉进程
+                        JENKINS_NODE_COOKIE=dontKillMe
+                        bash ./deploy.sh $deployNode $moduleName
+                    """
+                    sh "docker image prune -f"
+                }
+            }
+        }
+    }
+
+    post {
+        success {
+            echo 'success'
+        }
+
+        failure {
+            echo 'failed'
+        }
+    }
+}
