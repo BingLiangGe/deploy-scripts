@@ -8,7 +8,6 @@ services:
     image: registry.cn-shenzhen.aliyuncs.com/yj_space/yunguanjia:eureka
     restart: always
     environment:
-      - SPRING_PROFILES_ACTIVE=prod
       - SERVER_PORT=8761
     volumes:
       - /etc/localtime:/etc/localtime:ro
@@ -18,8 +17,6 @@ services:
     container_name: yunguanjia-config
     image: registry.cn-shenzhen.aliyuncs.com/yj_space/yunguanjia:config
     restart: always
-    env_file:
-      - env
     volumes:
       - /etc/localtime:/etc/localtime:ro
       - $HOME/logs/yunguanjia/config:/app/logs
