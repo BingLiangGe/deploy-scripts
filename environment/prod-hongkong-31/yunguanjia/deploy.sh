@@ -8,7 +8,6 @@ APP_DIR_PATH=$HOME/app/$APP_DIR_NAME
 
 [ -d $APP_DIR_PATH ] || mkdir -p $APP_DIR_PATH
 find $APP_DIR_PATH -mindepth 1 -exec rm -rf {} +
-mkdir -p $APP_DIR_PATH/env
 cp -r env docker-compose.yml $APP_DIR_PATH
 
 cd $APP_DIR_PATH
