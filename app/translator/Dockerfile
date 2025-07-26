@@ -1,7 +1,7 @@
 FROM registry.cn-shenzhen.aliyuncs.com/yj_space/java_runtime
 ARG JAR_NAME
 ENV LOG_OUTPUT=file \
-    LOG_FILE_PATH=./logs \
+    LOG_FILE_PATH=/app/logs \
     JAVA_OPTS="" \
     CMD_ARGS=""
 
