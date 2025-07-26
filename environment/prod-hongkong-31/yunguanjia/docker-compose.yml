@@ -17,6 +17,8 @@ services:
     container_name: yunguanjia-config
     image: registry.cn-shenzhen.aliyuncs.com/yj_space/yunguanjia:config
     restart: always
+    environment:
+      - EUREKA_CLIENT_SERVICE_URL_DEFAULT_ZONE=http://root:root@yunguanjia-eureka:8761/eureka/
     volumes:
       - /etc/localtime:/etc/localtime:ro
       - $HOME/logs/yunguanjia/config:/app/logs
