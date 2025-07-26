@@ -24,7 +24,7 @@ pipeline {
                 script {
                     if ("$deployNode" == "$TEST_NODE") {
                         sh '''
-                            mvn -pl $module -am clean install -DskipTests
+                            mvn -B -pl $module -am clean install -DskipTests
                         '''
                         sshPublisher(
                             publishers: [
@@ -47,7 +47,7 @@ pipeline {
                         )
                     } else {
                         sh '''
-                            mvn -pl $module -am clean install deploy:deploy-file -DskipTests \
+                            mvn -B -pl $module -am clean install deploy:deploy-file -DskipTests \
                                 -Dfile=$module/target/$module.jar \
                                 -DpomFile=$module/pom.xml \
                                 -DrepositoryId=repo \

@@ -44,7 +44,7 @@ pipeline {
                 git branch: "${branch}", credentialsId: CREDENTIALS_ID, url: GIT_REPO
                 // Maven Package
                 sh """
-                    mvn -pl $module -am clean package -DskipTests -s ~/.m2/settings-docker.xml
+                    mvn -B -pl $module -am clean package -DskipTests -s ~/.m2/settings-docker.xml
                 """
                 stash name: 'build', includes: "${module}/target/*.jar" // 暂存构建产物
             }
