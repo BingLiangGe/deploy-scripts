@@ -14,6 +14,7 @@ services:
       - $HOME/logs/scanpen/scanpen-biz/fanyi-gateway:/app/logs
     environment:
       - SPRING_PROFILES_ACTIVE=dev
+      - NACOS_HOST_IP=scanpen-biz-gateway
       - JAVA_OPTS=-Xmx256m -Xms256m -XX:MaxMetaspaceSize=128m
   scanpen-biz-scanpen:
     image: registry.cn-shenzhen.aliyuncs.com/yj_space/scanpen-biz:scanpen
@@ -26,6 +27,7 @@ services:
       - $HOME/logs/scanpen/scanpen-biz/fanyi-scanpen:/app/logs
     environment:
       - SPRING_PROFILES_ACTIVE=dev
+      - NACOS_HOST_IP=scanpen-biz-scanpen
       - JAVA_OPTS=-Xmx512m -Xms512m -XX:MaxMetaspaceSize=256m
   scanpen-biz-websocket:
     image: registry.cn-shenzhen.aliyuncs.com/yj_space/scanpen-biz:websocket
@@ -39,4 +41,5 @@ services:
       - $HOME/logs/scanpen/scanpen-biz/fanyi-websocket:/app/logs
     environment:
       - SPRING_PROFILES_ACTIVE=dev
+      - NACOS_HOST_IP=scanpen-biz-websocket
       - JAVA_OPTS=-Xmx256m -Xms256m -XX:MaxMetaspaceSize=128m
