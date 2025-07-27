@@ -17,7 +17,9 @@ ENV INTERNAL_JVM_OPTS="-XX:+UseG1GC -XX:+UseStringDeduplication \
     -XX:HeapDumpPath=$LOG_FILE_PATH -XX:+HeapDumpOnOutOfMemoryError \
     -XshowSettings:vm -Xloggc:$LOG_FILE_PATH/gc.log -XX:+PrintGCDetails -XX:+PrintGCDateStamps -XX:+PrintAdaptiveSizePolicy -XX:+PrintTenuringDistribution"
 
-RUN /bin/bash if [ $JAR_NAME == *"ws"* ]; then \
+SHELL ["/bin/bash", "-o", "pipefail", "-c"]
+
+RUN if [ $JAR_NAME == *"ws"* ]; then \
     apt-get update && apt-get install -y --no-install-recommends ffmpeg \
     fi
 
