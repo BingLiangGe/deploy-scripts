@@ -80,6 +80,7 @@ services:
       - env
     ports:
       - 5666:8080
+      - 5668:5668 # ws端口
     volumes:
       - /etc/localtime:/etc/localtime:ro
       - $HOME/logs/yunguanjia/trans-biz:/app/logs
