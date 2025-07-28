@@ -20,4 +20,7 @@ services:
 # mongo -u admin -p 123456
 # use translation
 # db.createUser({user: "admin", pwd: "zwdgKIOGUnMM", roles : [{role: "readWrite", db: "translation"}]});
+#  use scanpen_translation
 # db.createUser({user: "admin", pwd: "zwdgKIOGUnMM", roles : [{role: "readWrite", db: "scanpen_translation"}]});
+#  use pm_yj_rice
+# db.createUser({user: "admin", pwd: "zwdgKIOGUnMM", roles : [{role: "readWrite", db: "pm_yj_rice"}]});

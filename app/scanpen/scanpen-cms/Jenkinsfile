@@ -1,7 +1,7 @@
 pipeline {
     environment {
         CREDENTIALS_ID = "${GIT_CREDENTIALS_ID}"
-        APP_NAME = 'scanpen-cms'
+        APP_NAME = 'scanpen/scanpen-cms'
         GIT_REPO = 'https://codeup.aliyun.com/hzh/backend/yunji-ricecms-master.git'
     }
     parameters {
