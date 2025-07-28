@@ -51,7 +51,7 @@ pipeline {
                     def buildDir = "${module}/target"
                     def imageTag = sh(script: "git rev-parse --short HEAD", returnStdout: true).trim()
                     def imageName = "$DOCKER_REGISTRY_PATH/$APP_NAME"
-                    def jarFile = sh(script: "find ${buildDir} -name *.jar | head -n 1 | xargs basename", returnStdout: true).trim()
+                    env.jarFile = sh(script: "find ${buildDir} -name *.jar | head -n 1 | xargs basename", returnStdout: true).trim()
                     docker.withRegistry("https://$DOCKER_REGISTRY", "docker-aliyun") {
                         def image = docker.build(
                             "${imageName}:${imageTag}",
