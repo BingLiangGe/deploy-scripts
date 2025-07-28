@@ -9,7 +9,7 @@ services:
     restart: always
     ports:
       - 30660:30660
-    env_file:
+    environment:
       - SPRING_PROFILES_ACTIVE=prod
       - SERVER_PORT=30660
       - LOG_FILE_PATH=/app/logs
