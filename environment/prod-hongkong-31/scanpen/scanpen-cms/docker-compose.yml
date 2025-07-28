@@ -15,4 +15,4 @@ services:
       - LOG_FILE_PATH=/app/logs
     volumes:
       - /etc/localtime:/etc/localtime:ro
-      - $HOME/logs/scanpen/scanpen-cms:/app/logs
+      - $HOME/logs/scanpen-cms:/app/logs
