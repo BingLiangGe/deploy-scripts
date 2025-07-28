@@ -8,10 +8,10 @@ services:
     image: registry.cn-shenzhen.aliyuncs.com/yj_space/scanpen-cms
     restart: always
     ports:
-      - 7002:7002
+      - 30660:30660
     env_file:
       - SPRING_PROFILES_ACTIVE=prod
-      - SERVER_PORT=7002
+      - SERVER_PORT=30660
       - LOG_FILE_PATH=/app/logs
     volumes:
       - /etc/localtime:/etc/localtime:ro
