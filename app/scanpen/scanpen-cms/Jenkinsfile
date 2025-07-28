@@ -1,7 +1,7 @@
 pipeline {
     environment {
         CREDENTIALS_ID = "${GIT_CREDENTIALS_ID}"
-        APP_NAME = 'scanpen/rice-admin'
+        APP_NAME = 'scanpen/scanpen-cms'
         GIT_REPO = 'https://codeup.aliyun.com/hzh/backend/yunji-ricecms-master.git'
     }
     parameters {
@@ -50,7 +50,7 @@ pipeline {
                 script {
                     def buildDir = "${module}/target"
                     def imageTag = sh(script: "git rev-parse --short HEAD", returnStdout: true).trim()
-                    def imageName = "$DOCKER_REGISTRY_PATH/$APP_NAME"
+                    def imageName = "$DOCKER_REGISTRY_PATH/scanpen-cms"
                     def jarFile = sh(script: "find ${buildDir} -name *.jar | head -n 1 | xargs basename", returnStdout: true).trim()
                     docker.withRegistry("https://$DOCKER_REGISTRY", "docker-aliyun") {
                         def image = docker.build(
