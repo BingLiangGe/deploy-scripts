@@ -1,0 +1,18 @@
+networks:
+  default:
+    external: true
+    name: app
+services:
+  scanpen-cms:
+    container_name: scanpen-cms
+    image: registry.cn-shenzhen.aliyuncs.com/yj_space/scanpen-cms
+    restart: always
+    ports:
+      - 7002:7002
+    env_file:
+      - SPRING_PROFILES_ACTIVE=prod
+      - SERVER_PORT=7002
+      - LOG_FILE_PATH=/app/logs
+    volumes:
+      - /etc/localtime:/etc/localtime:ro
+      - $HOME/logs/scanpen/scanpen-cms:/app/logs
