@@ -4,7 +4,7 @@ ENV LOG_OUTPUT=file \
     LOG_FILE_PATH=/app/logs \
     USE_G1=false
 
-ENV HEAP_OPTS="-Xmx512m -Xms128m"
+ENV HEAP_OPTS="-Xmx256m -Xms128m"
 ENV NO_HEAP_OPTS="-XX:MaxDirectMemorySize=128m -XX:MaxMetaspaceSize=256m \
     -XX:ReservedCodeCacheSize=128m -Xss256k"
 ENV JVM_G1_OPTS="-XX:+UseG1GC -XX:MaxGCPauseMillis=200 -XX:InitiatingHeapOccupancyPercent=25 \
