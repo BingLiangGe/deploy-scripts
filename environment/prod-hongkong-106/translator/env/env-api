@@ -1,3 +1,2 @@
 NACOS_URL=47.89.21.2:8848
 JAVA_OPTS="-Dnacos.host-ip=translator-api"
-HEAP_OPTS="-Xms768m -Xmx768m"
