@@ -7,7 +7,7 @@ ENV LOG_OUTPUT=file \
 
 ENV HEAP_OPTS="-Xmx512m -Xms128m"
 ENV NO_HEAP_OPTS="-XX:MaxDirectMemorySize=128m \
-    -XX:MaxMetaspaceSize=128m \
+    -XX:MaxMetaspaceSize=256m \
     -XX:ReservedCodeCacheSize=128m \
     -Xss256k"
 ENV JVM_OPTS="-XX:MaxGCPauseMillis=200 -XX:InitiatingHeapOccupancyPercent=45 -XX:MaxTenuringThreshold=4"
