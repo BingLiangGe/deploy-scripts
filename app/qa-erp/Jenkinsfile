@@ -14,6 +14,8 @@ pipeline {
         choice (
             name: 'module', choices: [
                 'yj-erp-admin'
+                'yj-erp-app'
+                'yj-erp-gateway'
             ], description: '选择构建模块'
         )
         activeChoice (

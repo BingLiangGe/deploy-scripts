@@ -7,11 +7,34 @@ services:
     image: registry.cn-shenzhen.aliyuncs.com/yj_space/qa-erp:admin
     container_name: qa-erp-admin
     restart: always
-    ports:
-      - 30301:8080
     volumes:
       - /etc/localtime:/etc/localtime:ro
       - $HOME/logs/qa-erp/admin:/app/logs
     environment:
       - SPRING_PROFILES_ACTIVE=prod
-      - JAVA_OPTS=-Xmx512m -Xms512m -XX:MaxMetaspaceSize=256m
+      - NACOS_HOST_IP=qa-erp-admin
+      - JAVA_OPTS=-Xmx256m -Xms128m -XX:MaxMetaspaceSize=128m
+  qa-erp-app:
+    image: registry.cn-shenzhen.aliyuncs.com/yj_space/qa-erp:app
+    container_name: qa-erp-app
+    restart: always
+    volumes:
+      - /etc/localtime:/etc/localtime:ro
+      - $HOME/logs/qa-erp/app:/app/logs
+    environment:
+      - SPRING_PROFILES_ACTIVE=prod
+      - NACOS_HOST_IP=qa-erp-app
+      - JAVA_OPTS=-Xmx256m -Xms128m -XX:MaxMetaspaceSize=128m
+  qa-erp-gateway:
+    image: registry.cn-shenzhen.aliyuncs.com/yj_space/qa-erp:gateway
+    container_name: qa-erp-gateway
+    restart: always
+    ports:
+      - 30300:8080
+    volumes:
+      - /etc/localtime:/etc/localtime:ro
+      - $HOME/logs/qa-erp/gateway:/app/logs
+    environment:
+      - SPRING_PROFILES_ACTIVE=prod
+      - NACOS_HOST_IP=qa-erp-gateway
+      - JAVA_OPTS=-Xmx256m -Xms128m -XX:MaxMetaspaceSize=128m
