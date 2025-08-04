@@ -6,7 +6,7 @@ services:
     user: root
     network_mode: host
     volumes:
-      - /etc/localtime:/etc/localtime
+      - /etc/localtime:/etc/localtime:ro
       - ./html:/app
       - ./nginx.conf:/opt/bitnami/openresty/nginx/conf/nginx.conf
       - ./conf.d:/etc/nginx/conf.d
