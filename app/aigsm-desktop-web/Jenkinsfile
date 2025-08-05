@@ -1,0 +1,89 @@
+pipeline {
+    environment {
+        CREDENTIALS_ID = "${GIT_CREDENTIALS_ID}"
+        DEPLOY_SCRIPTS_DIR = "deploy-scripts"
+        APP_NAME = 'aigsm-desktop-web'
+        GIT_REPO = 'https://codeup.aliyun.com/hzh/web/aigsm-desktop-web.git'
+    }
+    parameters {
+        gitParameter (
+                name: 'branch', defaultValue: 'master', branchFilter: 'origin/(.*)',
+                type: 'PT_BRANCH_TAG', sortMode: 'ASCENDING_SMART', selectedValue: 'DEFAULT',
+                listSize: '1', quickFilterEnabled: 'true', description: '选择构建分支/TAG',
+                useRepository: env.APP_NAME
+        )
+        choice (
+            name: 'configName', choices: [
+                'test',
+                'prod'
+            ], description: '选择构建配置，对应 npm run build:${configName}'
+        )
+        activeChoice (
+            name: 'deployNode',
+            description: '选择部署环境',
+            choiceType: 'PT_SINGLE_SELECT',
+            script: [
+                $class: 'ScriptlerScript',
+                scriptlerScriptId: 'RUN_NODE.groovy',
+                parameters: [
+                  [name:'includes', value: 'test-hongkong-81']
+                ]
+            ]
+        )
+    }
+    agent { label 'master' }
+    stages {
+        stage('Checkout & Npm Package') {
+            agent {
+                docker {
+                    image 'node:18-alpine'
+                    args '-e NODE_OPTIONS="--max-old-space-size=4096"'
+                }
+            }
+            steps {
+                // Checkout
+                git branch: params.branch, credentialsId: CREDENTIALS_ID, url: GIT_REPO
+                // Npm Package
+                sh '''
+                    npm install --registry=https://registry.npmmirror.com
+                    npm run build
+                '''
+                stash name: 'build', includes: 'dist/**' // 暂存构建产物
+            }
+        }
+        stage('Docker Build & Push') {
+            steps {
+                unstash 'build' // 提取构建产物
+                script {
+                   def imageName = "${DOCKER_REGISTRY_PATH}/$APP_NAME"
+                   def imageTag = sh(script: "git rev-parse --short HEAD", returnStdout: true).trim()
+                   docker.withRegistry("https://${DOCKER_REGISTRY}", 'docker-aliyun') {
+                       def image = docker.build("${imageName}:${imageTag}", "-f app/$APP_NAME/Dockerfile .")
+                       image.push()
+                       image.push("latest")
+                   }
+                   sh "docker rmi -f ${imageName} ${imageName}:${imageTag}"
+                }
+            }
+        }
+        stage("Deploy Service") {
+            agent { label "${deployNode}" }
+            steps {
+                dir("environment/$deployNode/$APP_NAME") {
+                    sh "bash ./deploy.sh"
+                    sh "docker image prune -f"
+                }
+            }
+        }
+    }
+
+    post {
+        success {
+            echo 'success'
+        }
+
+        failure {
+            echo 'failed'
+        }
+    }
+}
