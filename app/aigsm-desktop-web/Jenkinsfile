@@ -3,7 +3,7 @@ pipeline {
         CREDENTIALS_ID = "${GIT_CREDENTIALS_ID}"
         DEPLOY_SCRIPTS_DIR = "deploy-scripts"
         APP_NAME = 'aigsm-desktop-web'
-        GIT_REPO = 'https://codeup.aliyun.com/hzh/web/aigsm-desktop-web.git'
+        GIT_REPO = 'https://codeup.aliyun.com/hzh/desktop/aigsm-desktop-web.git'
     }
     parameters {
         gitParameter (
