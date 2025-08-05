@@ -1,2 +1,1 @@
-NACOS_URL=47.112.130.100:8848
 JAVA_OPTS="-Dnacos.host-ip=translator-ws-gateway -Ddubbo.consumer.check=false"
