@@ -4,7 +4,7 @@ ENV TZ Asia/Shanghai
 ENV SERVER_PORT=8080
 ENV LOG_OUTPUT=file
 ENV LOG_FILE_PATH=./logs
-ENV JAVA_OPTS="-Xmx256m -Xms128m -XX:MaxMetaspaceSize=128m"
+ENV JAVA_OPTS="-Xmx256m -Xms128m -XX:MaxMetaspaceSize=256m"
 ENV JVM_OPTS="-XX:+UseContainerSupport -XX:+HeapDumpOnOutOfMemoryError -XX:HeapDumpPath=$LOG_FILE_PATH"
 
 RUN ln -snf /usr/share/zoneinfo/$TZ /etc/localtime && echo $TZ > /etc/timezone
