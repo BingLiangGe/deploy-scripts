@@ -1,6 +1,6 @@
 pipeline {
     environment {
-        CREDENTIALS_ID = '${GIT_CREDENTIALS_ID}'
+        CREDENTIALS_ID = "${GIT_CREDENTIALS_ID}"
         DEPLOY_SCRIPTS_DIR = "deploy-scripts"
         APP_NAME = 'official-website'
         GIT_REPO = 'https://codeup.aliyun.com/hzh/web/official-website.git'
