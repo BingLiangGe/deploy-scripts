@@ -2,7 +2,7 @@
 set -e
 
 DEPLOY_NODE=$1
-APP_DIR_NAME=hzh-admin
+APP_DIR_NAME=saas-admin
 APP_DIR_PATH=$HOME/app/$APP_DIR_NAME
 
 [ -d $APP_DIR_PATH ] || mkdir -p $APP_DIR_PATH
