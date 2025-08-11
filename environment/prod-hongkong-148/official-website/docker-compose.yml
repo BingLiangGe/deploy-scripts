@@ -1,0 +1,11 @@
+networks:
+  default:
+    external: true
+    name: app
+services:
+  official-website:
+    container_name: official-website
+    image: registry.cn-shenzhen.aliyuncs.com/yj_space/official-website
+    restart: always
+    ports:
+      - 3000:3000
