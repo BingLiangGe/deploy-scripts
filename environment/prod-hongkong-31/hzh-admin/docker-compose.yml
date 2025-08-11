@@ -1,0 +1,17 @@
+networks:
+  default:
+    external: true
+    name: app
+services:
+  hzh-admin:
+    container_name: hzh-admin
+    image: registry.cn-shenzhen.aliyuncs.com/yj_space/hzh-admin
+    restart: always
+    ports:
+      - 7002:7002
+    environment:
+      - SPRING_PROFILES_ACTIVE=prod
+      - SERVER_PORT=7002
+    volumes:
+      - /etc/localtime:/etc/localtime:ro
+      - $HOME/logs/hzh-admin:/app/logs

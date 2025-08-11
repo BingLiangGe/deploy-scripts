@@ -19,28 +19,28 @@ show_menu() {
 
     case "$choice" in
         1)
-            docker exec -it translator-ws-gateway curl -s localhost:8080/test/sessionCount
+            docker exec -i translator-ws-gateway curl -s "localhost:8080/test/sessionCount"
             ;;
         2)
             read -p "请输入设备号）: " tag
-            docker exec -it translator-ws-gateway curl -s localhost:8080/test/session?tag=$tag | jq .
+            docker exec -i translator-ws-gateway curl -s "localhost:8080/test/session?tag=$tag" | jq .
             ;;
         3)
-            docker exec -it translator-ws-gateway curl -s localhost:8080/test/session | jq .
+            docker exec -i translator-ws-gateway curl -s "localhost:8080/test/session" | jq .
             ;;
         4)
             read -p "请输入设备号）: " tag
-            docker exec -it translator-ws-gateway curl -s localhost:8080/test/onlineCache?tag=$tag | jq .
+            docker exec -i translator-ws-gateway curl -s "localhost:8080/test/onlineCache?tag=$tag" | jq .
             ;;
         5)
-            docker exec -it translator-ws-gateway curl -s localhost:8080/test/onlineCache | jq .
+            docker exec -i translator-ws-gateway curl -s "localhost:8080/test/onlineCache" | jq .
             ;;
         6)
             read -p "请输入设备号）: " tag
-            docker exec -it translator-ws-gateway curl -s localhost:8080/test/onlineCache?tag=$tag&delete=true
+            docker exec -i translator-ws-gateway curl -s "localhost:8080/test/onlineCache?tag=$tag&delete=true"
             ;;
         7)
-            docker exec -it translator-ws-gateway curl -s localhost:8080/test/onlineCache?delete=true
+            docker exec -i translator-ws-gateway curl -s "localhost:8080/test/onlineCache?delete=true"
             ;;
         q|Q)
             echo "已退出。"

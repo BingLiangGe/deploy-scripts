@@ -7,10 +7,11 @@ services:
     container_name: hzh-admin
     image: registry.cn-shenzhen.aliyuncs.com/yj_space/hzh-admin
     restart: always
-    network_mode: host
-    env_file:
-      - $HOME/scripts/app.env
-      - env
+    ports:
+      - 7002:7002
+    environment:
+      - SPRING_PROFILES_ACTIVE=test
+      - SERVER_PORT=7002
     volumes:
       - /etc/localtime:/etc/localtime:ro
       - $HOME/logs/hzh-admin:/app/logs
